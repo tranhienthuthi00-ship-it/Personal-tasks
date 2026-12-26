@@ -136,10 +136,12 @@
           <h1 id="header-title" class="text-[28px] leading-tight font-bold tracking-tight mt-0.5">Hello, Ms Hien 🪄</h1>
         </div>
         <div class="flex items-center gap-2">
-          <!-- Nút chuyển Dark/Light Mode -->
-          <button onclick="toggleTheme()" aria-label="Đổi giao diện" class="w-9 h-9 rounded-full flex items-center justify-center bg-accentPill dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">
-            <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-            <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <!-- Nút mở Cài đặt -->
+          <button onclick="openSettingsModal()" aria-label="Cài đặt" class="w-9 h-9 rounded-full flex items-center justify-center bg-accentPill dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
           </button>
         </div>
       </div>
@@ -230,17 +232,10 @@
             </div>
           </div>
 
-          <!-- Lặp lại & Ghim -->
-          <div class="grid grid-cols-2 gap-3 items-end">
-            <div class="min-w-0">
-              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Lặp lại</label>
-              <select id="task-repeat" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
-                <option value="none" selected>Không lặp</option>
-          <!-- Lặp lại -->
-          <div class="min-w-0">
+          <div>
             <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Lặp lại</label>
-            <select id="task-repeat" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
-              <option value="none" selected>Không lặp</option>
+            <select id="task-repeat" class="w-full h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
+              <option value="none">Không lặp</option>
               <option value="daily">Hàng ngày</option>
               <option value="weekly">Hàng tuần</option>
               <option value="monthly">Hàng tháng</option>
@@ -248,16 +243,14 @@
             </select>
           </div>
 
-          <!-- Ghi chú & liên kết -->
-          <div class="space-y-2.5">
-            <div>
-              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Ghi chú</label>
-              <textarea id="task-notes" rows="2" placeholder="Chi tiết, checklist chuẩn bị..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm focus:outline-none placeholder:text-umber/40 dark:placeholder:text-crema/40 resize-none"></textarea>
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Liên kết đính kèm</label>
-              <input type="url" id="task-link" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm focus:outline-none placeholder:text-umber/40 dark:placeholder:text-crema/40" />
-            </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Ghi chú</label>
+            <textarea id="task-notes" rows="2" placeholder="Chi tiết, checklist chuẩn bị..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber dark:focus:ring-crema placeholder:text-umber/40 dark:placeholder:text-crema/40"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Liên kết đính kèm</label>
+            <input type="url" id="task-link" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber dark:focus:ring-crema placeholder:text-umber/40 dark:placeholder:text-crema/40" />
           </div>
 
           <!-- Subtasks (Checklist) -->
@@ -265,23 +258,69 @@
             <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Việc nhỏ (Subtasks)</label>
             <div id="subtask-draft-list" class="space-y-2 mb-2"></div>
             <div class="flex gap-2">
-              <input type="text" id="new-subtask-input" placeholder="Thêm bước nhỏ..." class="flex-1 px-3 py-2 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm focus:outline-none placeholder:text-umber/40 dark:placeholder:text-crema/40" onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftSubtask();}" />
-              <button type="button" onclick="addDraftSubtask()" class="px-3.5 py-2 rounded-xl bg-umber/15 dark:bg-crema/15 text-sm font-semibold active:scale-95 transition">Thêm</button>
+              <input type="text" id="new-subtask-input" placeholder="Thêm bước nhỏ..." class="flex-1 px-3 py-2 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm focus:outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftSubtask();}" />
+              <button type="button" onclick="addDraftSubtask()" class="px-3.5 py-2 rounded-xl bg-accentPill dark:bg-crema/15 text-umber dark:text-crema text-sm font-semibold active:scale-95 transition">Thêm</button>
             </div>
           </div>
 
-          <div class="pt-2 flex items-center gap-2">
-            <button type="button" id="delete-task-btn" onclick="deleteCurrentTask()" class="hidden px-4 py-3 rounded-2xl bg-red-500/10 text-red-600 dark:text-red-300 text-sm font-semibold active:scale-95 transition shrink-0">
+          <div class="pt-2 flex gap-2">
+            <button type="button" id="delete-task-btn" onclick="deleteCurrentTask()" class="hidden px-4 py-3 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 text-sm font-semibold active:scale-95 transition">
               Xóa
             </button>
-            <button type="button" id="export-ics-btn" onclick="exportCurrentTaskICS()" class="hidden px-4 py-3 rounded-2xl bg-accentPill dark:bg-crema/15 text-umber dark:text-crema text-sm font-semibold active:scale-95 transition shrink-0">
-              .ICS
-            </button>
-            <button type="submit" class="flex-1 py-3 rounded-2xl bg-umber dark:bg-crema text-crema dark:text-umber text-sm font-semibold active:scale-[0.98] transition whitespace-nowrap">
+            <button type="submit" class="flex-1 py-3 rounded-2xl bg-umber dark:bg-crema text-crema dark:text-umber text-sm font-semibold active:scale-[0.98] transition">
               Lưu công việc
             </button>
           </div>
         </form>
+      </div>
+    </div>
+
+    <!-- Modal Cài đặt -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden">
+      <div onclick="closeSettingsModal()" class="absolute inset-0 bg-umber/45 backdrop-blur-[2px]"></div>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-[#10183A] rounded-t-3xl p-5 shadow-2xl animate-slide-up max-h-[85vh] overflow-y-auto no-scrollbar safe-bottom border-t border-umber/15 dark:border-crema/15">
+        <div class="w-10 h-1 bg-umber/25 dark:bg-crema/25 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold">Cài đặt</h2>
+          <button onclick="closeSettingsModal()" class="text-sm font-medium text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema px-2 py-1">Đóng</button>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Sửa tên hiển thị -->
+          <div>
+            <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Tên hiển thị (Tổng quan)</label>
+            <div class="flex gap-2">
+              <input type="text" id="settings-name-input" placeholder="Hello, Ms Hien 🪄" class="flex-1 px-4 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber dark:focus:ring-crema" />
+              <button type="button" onclick="saveUserName()" class="px-4 py-2.5 rounded-2xl bg-umber dark:bg-crema text-crema dark:text-umber text-xs font-semibold active:scale-95 transition">Lưu</button>
+            </div>
+          </div>
+
+          <!-- Đổi theme -->
+          <div class="flex items-center justify-between p-3.5 rounded-2xl bg-umber/5 dark:bg-crema/10">
+            <div>
+              <p class="text-sm font-semibold">Giao diện (Theme)</p>
+              <p id="settings-theme-label" class="text-[11px] text-umber/60 dark:text-crema/60">Đang dùng chế độ Sáng</p>
+            </div>
+            <button type="button" onclick="toggleTheme()" class="px-3.5 py-2 rounded-xl bg-umber dark:bg-crema text-crema dark:text-umber text-xs font-semibold active:scale-95 transition">
+              Đổi theme
+            </button>
+          </div>
+
+          <!-- Xuất / Nhập dữ liệu toàn app -->
+          <div class="p-3.5 rounded-2xl bg-umber/5 dark:bg-crema/10 space-y-2.5">
+            <div>
+              <p class="text-sm font-semibold">Dữ liệu ứng dụng</p>
+              <p class="text-[11px] text-umber/60 dark:text-crema/60">Sao lưu hoặc khôi phục toàn bộ công việc & tên hiển thị</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="exportJSON()" class="flex-1 py-2.5 rounded-xl bg-accentPill dark:bg-crema/15 text-umber dark:text-crema text-xs font-semibold active:scale-95 transition">Xuất JSON</button>
+              <label class="flex-1 py-2.5 rounded-xl bg-accentPill dark:bg-crema/15 text-umber dark:text-crema text-xs font-semibold text-center active:scale-95 transition cursor-pointer">
+                Nhập JSON
+                <input type="file" accept="application/json" onchange="importJSON(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -296,6 +335,7 @@
     // ==========================================
     const STORAGE_KEY = 'taskflow_minimal_ios_v1';
     const THEME_KEY = 'taskflow_theme_v1';
+    const NAME_KEY = 'taskflow_user_greeting_v1';
 
     let currentTab = 'dashboard';
     let searchQuery = '';
@@ -304,8 +344,7 @@
     let selectedCalendarDate = new Date().toISOString().split('T')[0];
     let calendarMonth = new Date().getMonth();
     let calendarYear = new Date().getFullYear();
-
-    // Lấy chuỗi ngày YYYY-MM-DD hôm nay
+    let userGreeting = localStorage.getItem(NAME_KEY) || 'Hello, Ms Hien 🪄';
     function getTodayStr() {
       const now = new Date();
       return now.toISOString().split('T')[0];
@@ -387,6 +426,35 @@
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      updateThemeLabel();
+    }
+
+    function updateThemeLabel() {
+      const label = document.getElementById('settings-theme-label');
+      if (!label) return;
+      const isDark = document.documentElement.classList.contains('dark');
+      label.textContent = isDark ? 'Đang dùng chế độ Tối' : 'Đang dùng chế độ Sáng';
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settings-name-input').value = userGreeting;
+      updateThemeLabel();
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function saveUserName() {
+      const input = document.getElementById('settings-name-input');
+      const val = input.value.trim();
+      userGreeting = val || 'Hello, Ms Hien 🪄';
+      localStorage.setItem(NAME_KEY, userGreeting);
+      if (currentTab === 'dashboard') {
+        document.getElementById('header-title').textContent = userGreeting;
+      }
+      showToast('Đã cập nhật tên hiển thị');
     }
 
     // Hiển thị ngày hiện tại trên header
@@ -467,7 +535,7 @@
     function switchTab(tab) {
       currentTab = tab;
       const titles = {
-        dashboard: 'Hello, Ms Hien 🪄',
+        dashboard: userGreeting,
         timeline: 'Timeline hôm nay',
         calendar: 'Lịch công việc',
         tasks: 'Công việc'
@@ -556,63 +624,66 @@
           <div class="p-5 rounded-3xl bg-umber dark:bg-[#192452] text-crema shadow-lg shadow-umber/15 space-y-4">
             <div class="flex items-start justify-between gap-3">
               <div>
-                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-accentYellow text-umber text-[10px] font-bold uppercase tracking-wide">
-                  <span>Tiến độ tổng thể</span>
-                </div>
-                <h2 class="text-2xl font-bold mt-2">${completedAll}/${tasks.length} công việc</h2>
-                <p class="text-[11px] text-crema/70 mt-0.5">${todayTasks.length} việc hôm nay · ${highPending} ưu tiên cao</p>
+                <p class="text-[11px] uppercase tracking-widest opacity-70 font-semibold">Tiến độ tổng thể</p>
+                <h2 class="text-2xl font-bold mt-1">${completedAll}/${tasks.length} công việc</h2>
+                <p class="text-[11px] opacity-75 mt-1">${todayTasks.length} việc hôm nay · ${highPending} ưu tiên cao</p>
               </div>
               <div class="text-right">
                 <div class="text-3xl font-bold tracking-tight text-accentYellow">${pct}%</div>
-                <span class="text-[10px] text-crema/65">Hoàn thành</span>
+                <span class="text-[10px] opacity-75">Hoàn thành</span>
               </div>
             </div>
 
-            <div class="w-full h-2 rounded-full bg-crema/20 overflow-hidden">
+            <div class="w-full h-2.5 rounded-full bg-crema/15 overflow-hidden">
               <div class="h-full rounded-full bg-accentYellow transition-all duration-500" style="width: ${pct}%"></div>
             </div>
 
-            <!-- Biểu đồ gộp bên trong thẻ tiến độ -->
-            <div class="pt-3 border-t border-crema/15 flex items-center gap-4">
-              <div class="w-20 h-20 rounded-full shrink-0 relative flex items-center justify-center" style="background: conic-gradient(#F5B800 0deg ${highDeg}deg, #DCE2F2 ${highDeg}deg ${highDeg + medDeg}deg, rgba(248,249,252,0.22) ${highDeg + medDeg}deg 360deg);">
-                <div class="w-14 h-14 rounded-full bg-umber dark:bg-[#192452] flex flex-col items-center justify-center">
-                  <span class="text-xs font-bold text-accentYellow">${priCounts.high}</span>
-                  <span class="text-[9px] text-crema/70">Cao</span>
+            <div class="grid grid-cols-12 gap-3 items-center pt-1 border-t border-crema/15">
+              <!-- Biểu đồ tròn phân bổ ưu tiên -->
+              <div class="col-span-5 flex flex-col items-center justify-center">
+                <div class="w-20 h-20 rounded-full relative flex items-center justify-center" style="background: conic-gradient(#F5B800 0deg ${highDeg}deg, #DCE2F2 ${highDeg}deg ${highDeg + medDeg}deg, rgba(248,249,252,0.25) ${highDeg + medDeg}deg 360deg);">
+                  <div class="w-12 h-12 rounded-full bg-umber dark:bg-[#192452] flex flex-col items-center justify-center">
+                    <span class="text-xs font-bold leading-none">${tasks.length}</span>
+                    <span class="text-[9px] opacity-70 mt-0.5">việc</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 mt-2 text-[10px] opacity-85">
+                  <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-accentYellow inline-block"></i>Cao ${priCounts.high}</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-[#DCE2F2] inline-block"></i>TB ${priCounts.medium}</span>
+                  <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-crema/30 inline-block"></i>Thấp ${priCounts.low}</span>
                 </div>
               </div>
-              <div class="flex-1 grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
-                <div class="flex items-center justify-between bg-crema/10 px-2.5 py-1.5 rounded-xl">
-                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-accentYellow"></span>Cao</span>
-                  <span class="font-bold">${priCounts.high}</span>
-                </div>
-                <div class="flex items-center justify-between bg-crema/10 px-2.5 py-1.5 rounded-xl">
-                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#DCE2F2]"></span>TB</span>
-                  <span class="font-bold">${priCounts.medium}</span>
-                </div>
-                <div class="flex items-center justify-between bg-crema/10 px-2.5 py-1.5 rounded-xl">
-                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-crema/40"></span>Thấp</span>
-                  <span class="font-bold">${priCounts.low}</span>
-                </div>
-                <div class="flex items-center justify-between bg-crema/10 px-2.5 py-1.5 rounded-xl">
-                  <span class="text-crema/75">Quá hạn</span>
-                  <span class="font-bold ${overdueCount > 0 ? 'text-amber-300' : ''}">${overdueCount}</span>
-                </div>
+
+              <!-- Thanh tiến độ theo danh mục -->
+              <div class="col-span-7 space-y-2">
+                ${catStats.map(s => `
+                  <div>
+                    <div class="flex items-center justify-between text-[10px] mb-0.5">
+                      <span class="font-medium opacity-90">${s.cat}</span>
+                      <span class="opacity-75">${s.done}/${s.total}</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full bg-crema/15 overflow-hidden">
+                      <div class="h-full rounded-full bg-crema transition-all duration-500" style="width: ${s.rate}%"></div>
+                    </div>
+                  </div>
+                `).join('')}
               </div>
             </div>
+          </div>
 
-            <!-- Thanh tiến độ danh mục gọn trong cùng card -->
-            <div class="pt-3 border-t border-crema/15 grid grid-cols-2 gap-2.5">
-              ${catStats.map(s => `
-                <div class="bg-crema/10 rounded-2xl p-2.5 space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px]">
-                    <span class="font-semibold truncate">${s.cat}</span>
-                    <span class="text-crema/75">${s.rate}%</span>
-                  </div>
-                  <div class="w-full h-1.5 rounded-full bg-crema/15 overflow-hidden">
-                    <div class="h-full rounded-full bg-accentYellow transition-all duration-300" style="width: ${s.rate}%"></div>
-                  </div>
-                </div>
-              `).join('')}
+          <!-- Chỉ số nhanh -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-center">
+              <p class="text-xl font-bold">${todayTasks.length}</p>
+              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Hôm nay</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-center">
+              <p class="text-xl font-bold ${overdueCount > 0 ? 'text-red-600 dark:text-red-400' : ''}">${overdueCount}</p>
+              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Quá hạn</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-center">
+              <p class="text-xl font-bold">${highPending}</p>
+              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Ưu tiên cao</p>
             </div>
           </div>
 
@@ -620,11 +691,11 @@
           <div>
             <div class="flex items-center justify-between mb-2.5 px-1">
               <h3 class="text-sm font-bold">Việc ưu tiên & sắp tới</h3>
-              <button onclick="switchTab('tasks')" class="text-xs font-semibold text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema">Xem tất cả</button>
+              <button onclick="switchTab('tasks')" class="text-xs font-semibold text-umber/65 dark:text-crema/65 hover:text-umber dark:hover:text-crema">Xem tất cả</button>
             </div>
             <div class="space-y-2.5">
               ${upcoming.length === 0
-                ? `<div class="p-6 text-center rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-sm text-umber/60 dark:text-crema/60">Tuyệt vời! Bạn đã hoàn thành mọi việc.</div>`
+                ? `<div class="p-6 text-center rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-sm text-umber/60 dark:text-crema/60">Tuyệt vời! Bạn đã hoàn thành mọi việc.</div>`
                 : upcoming.map(t => renderTaskCard(t)).join('')
               }
             </div>
@@ -642,7 +713,7 @@
 
       if (todayTasks.length === 0) {
         return `
-          <div class="p-8 text-center rounded-3xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 animate-fade-in">
+          <div class="p-8 text-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 animate-fade-in">
             <p class="text-sm text-umber/60 dark:text-crema/60">Chưa có công việc nào được lên lịch hôm nay.</p>
           </div>
         `;
@@ -650,11 +721,11 @@
 
       return `
         <div class="relative pl-14 space-y-4 animate-fade-in">
-          <div class="absolute left-[42px] top-2 bottom-2 w-px bg-umber/15 dark:bg-crema/15"></div>
+          <div class="absolute left-[42px] top-2 bottom-2 w-px bg-umber/20 dark:bg-crema/20"></div>
           ${todayTasks.map(t => `
             <div class="relative">
-              <span class="absolute -left-14 top-3.5 text-xs font-semibold text-umber/60 dark:text-crema/60 w-9 text-right">${t.time}</span>
-              <span class="absolute -left-[18px] top-4 w-2.5 h-2.5 rounded-full border-2 border-crema dark:border-umber ${t.completed ? 'bg-umber/25 dark:bg-crema/25' : (t.priority === 'high' ? 'bg-umber dark:bg-crema' : 'bg-umber/55 dark:bg-crema/55')}"></span>
+              <span class="absolute -left-14 top-3.5 text-xs font-semibold text-umber/65 dark:text-crema/65 w-9 text-right">${t.time}</span>
+              <span class="absolute -left-[18px] top-4 w-2.5 h-2.5 rounded-full border-2 border-crema dark:border-[#070C24] ${t.completed ? 'bg-umber/30 dark:bg-crema/30' : (t.priority === 'high' ? 'bg-accentYellow' : 'bg-umber dark:bg-crema')}"></span>
               ${renderTaskCard(t)}
             </div>
           `).join('')}
@@ -706,11 +777,11 @@
             isSelected
               ? 'bg-umber text-crema dark:bg-crema dark:text-umber font-bold'
               : isToday
-                ? 'bg-umber/15 dark:bg-crema/15 text-umber dark:text-crema font-semibold'
-                : 'text-umber/80 dark:text-crema/80 hover:bg-umber/10 dark:hover:bg-crema/10'
+                ? 'bg-accentPill dark:bg-crema/15 text-umber dark:text-crema font-semibold'
+                : 'text-umber/80 dark:text-crema/80 hover:bg-umber/5 dark:hover:bg-crema/10'
           }">
             <span class="text-xs leading-none">${d}</span>
-            ${hasTask ? `<span class="w-1 h-1 rounded-full mt-1 ${isSelected ? 'bg-crema dark:bg-umber' : 'bg-umber dark:bg-crema'}"></span>` : `<span class="w-1 h-1 mt-1"></span>`}
+            ${hasTask ? `<span class="w-1 h-1 rounded-full mt-1 ${isSelected ? 'bg-accentYellow' : 'bg-umber dark:bg-crema'}"></span>` : `<span class="w-1 h-1 mt-1"></span>`}
           </button>
         `;
       }
@@ -723,14 +794,14 @@
       return `
         <div class="space-y-4 animate-fade-in">
           <!-- Khung lịch tháng -->
-          <div class="p-4 rounded-3xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10">
+          <div class="p-4 rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15">
             <div class="flex items-center justify-between mb-3 px-1">
-              <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-umber/10 dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">‹</button>
+              <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-accentPill dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">‹</button>
               <h3 class="text-sm font-bold capitalize">${monthLabel}</h3>
-              <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-umber/10 dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">›</button>
+              <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-accentPill dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">›</button>
             </div>
             <div class="grid grid-cols-7 gap-1 mb-1">
-              ${weekdays.map(w => `<div class="text-center text-[10px] font-semibold text-umber/50 dark:text-crema/50 py-1">${w}</div>`).join('')}
+              ${weekdays.map(w => `<div class="text-center text-[10px] font-semibold text-umber/45 dark:text-crema/45 py-1">${w}</div>`).join('')}
             </div>
             <div class="grid grid-cols-7 gap-1">
               ${cells}
@@ -745,7 +816,7 @@
             </div>
             <div class="space-y-2.5">
               ${dayTasks.length === 0
-                ? `<div class="p-6 text-center rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-sm text-umber/60 dark:text-crema/60">Không có công việc nào trong ngày này.</div>`
+                ? `<div class="p-6 text-center rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-sm text-umber/60 dark:text-crema/60">Không có công việc nào trong ngày này.</div>`
                 : dayTasks.map(t => renderTaskCard(t)).join('')
               }
             </div>
@@ -754,7 +825,7 @@
       `;
     }
 
-    // 3. Màn hình Danh sách công việc + Bộ lọc
+    // 3. Màn hình Danh sách công việc + Tìm kiếm + Bộ lọc
     function renderTasksView() {
       const q = searchQuery.trim().toLowerCase();
       const filtered = tasks
@@ -764,7 +835,7 @@
           if (filters.priority !== 'all' && t.priority !== filters.priority) return false;
           if (filters.category !== 'all' && t.category !== filters.category) return false;
           if (q) {
-            const hay = `${t.title} ${t.category} ${t.notes || ''} ${t.link || ''}`.toLowerCase();
+            const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
@@ -778,7 +849,7 @@
         });
 
       const statusBtn = (val, label) => `
-        <button onclick="setFilter('status','${val}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${filters.status === val ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-umber/10 text-umber/75 dark:bg-crema/10 dark:text-crema/75'}">${label}</button>
+        <button onclick="setFilter('status','${val}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${filters.status === val ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-accentPill text-umber/75 dark:bg-crema/10 dark:text-crema/75'}">${label}</button>
       `;
 
       const priBtn = (val, label) => `
@@ -787,14 +858,9 @@
 
       return `
         <div class="space-y-4 animate-fade-in">
-          <!-- Tìm kiếm nhanh & Sao lưu/Khôi phục JSON -->
+          <!-- Tìm kiếm nhanh -->
           <div class="flex items-center gap-2">
             <input type="search" value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; render();" placeholder="Tìm tên, ghi chú, link..." class="flex-1 px-3.5 py-2 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none placeholder:text-umber/40 dark:placeholder:text-crema/40" />
-            <button onclick="exportJSON()" class="px-3 py-2 rounded-2xl bg-accentPill dark:bg-crema/15 text-umber dark:text-crema text-[11px] font-semibold active:scale-95 transition">Xuất</button>
-            <label class="px-3 py-2 rounded-2xl bg-accentPill dark:bg-crema/15 text-umber dark:text-crema text-[11px] font-semibold active:scale-95 transition cursor-pointer">
-              Nhập
-              <input type="file" accept="application/json" onchange="importJSON(event)" class="hidden" />
-            </label>
           </div>
 
           <!-- Bộ lọc cuộn ngang -->
@@ -895,7 +961,6 @@
     function openModal(id = null) {
       const modal = document.getElementById('task-modal');
       const deleteBtn = document.getElementById('delete-task-btn');
-      const icsBtn = document.getElementById('export-ics-btn');
       const titleEl = document.getElementById('modal-title');
 
       if (id) {
@@ -913,7 +978,6 @@
         document.getElementById('task-link').value = task.link || '';
         draftSubtasks = JSON.parse(JSON.stringify(task.subtasks || []));
         deleteBtn.classList.remove('hidden');
-        icsBtn.classList.remove('hidden');
       } else {
         titleEl.textContent = 'Việc mới';
         document.getElementById('task-form').reset();
@@ -925,7 +989,6 @@
         document.getElementById('task-repeat').value = 'none';
         draftSubtasks = [];
         deleteBtn.classList.add('hidden');
-        icsBtn.classList.add('hidden');
       }
 
       renderDraftSubtasks();
@@ -986,7 +1049,12 @@
     }
 
     function exportJSON() {
-      const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: 'application/json' });
+      const payload = {
+        version: 1,
+        greeting: userGreeting,
+        tasks
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1003,8 +1071,20 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!Array.isArray(parsed)) throw new Error('Invalid format');
-          tasks = parsed;
+          if (Array.isArray(parsed)) {
+            tasks = parsed;
+          } else if (parsed && Array.isArray(parsed.tasks)) {
+            tasks = parsed.tasks;
+            if (typeof parsed.greeting === 'string' && parsed.greeting.trim()) {
+              userGreeting = parsed.greeting.trim();
+              localStorage.setItem(NAME_KEY, userGreeting);
+              if (currentTab === 'dashboard') {
+                document.getElementById('header-title').textContent = userGreeting;
+              }
+            }
+          } else {
+            throw new Error('Invalid format');
+          }
           persist();
           render();
           showToast('Đã nhập dữ liệu thành công');
@@ -1061,6 +1141,7 @@
 
     // Khởi chạy ứng dụng
     initTheme();
+    document.getElementById('header-title').textContent = userGreeting;
     renderDateHeader();
     render();
   </script>
