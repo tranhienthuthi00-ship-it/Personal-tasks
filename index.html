@@ -348,6 +348,20 @@
     <!-- Thông báo Toast (thay thế alert) -->
     <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-umber dark:bg-crema text-crema dark:text-umber text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
+    <!-- Menu nhấn giữ chuyển nhanh trạng thái Content TikTok -->
+    <div id="tiktok-status-sheet" class="fixed inset-0 z-50 hidden">
+      <div onclick="closeTikTokStatusSheet()" class="absolute inset-0 bg-umber/45 backdrop-blur-[2px]"></div>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-[#10183A] rounded-t-3xl p-5 shadow-2xl animate-slide-up safe-bottom border-t border-umber/15 dark:border-crema/15">
+        <div class="w-10 h-1 bg-umber/25 dark:bg-crema/25 rounded-full mx-auto mb-4"></div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold">Chuyển trạng thái Content</h3>
+          <button onclick="closeTikTokStatusSheet()" class="text-sm font-medium text-umber/60 dark:text-crema/60 px-2 py-1">Đóng</button>
+        </div>
+        <p id="tiktok-sheet-title" class="text-xs text-umber/65 dark:text-crema/65 mb-3 truncate"></p>
+        <div id="tiktok-sheet-options" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+    </div>
+
   </div>
 
   <script>
@@ -958,11 +972,9 @@
           if (filters.category !== 'all' && t.category !== filters.category) return false;
           if (filters.day === 'today' && t.date !== today) return false;
           if (filters.day === 'tomorrow' && t.date !== tomorrow) return false;
-          if (q) {
-            const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
+          if (!q) return true;
+          const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
+          return hay.includes(q);
         })
         .sort((a, b) => {
           if (a.completed !== b.completed) return a.completed ? 1 : -1;
@@ -972,55 +984,57 @@
           return `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`);
         });
 
-      const statusBtn = (val, label) => `
-        <button onclick="setFilter('status','${val}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${filters.status === val ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-accentPill text-umber/75 dark:bg-crema/10 dark:text-crema/75'}">${label}</button>
-      `;
-
-      const dayBtn = (val, label) => `
-        <button onclick="setFilter('day','${val}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${filters.day === val ? 'bg-accentYellow text-umber' : 'bg-accentPill text-umber/75 dark:bg-crema/10 dark:text-crema/75'}">${label}</button>
-      `;
-
-      const priBtn = (val, label) => `
-        <button onclick="setFilter('priority','${val}')" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition ${filters.priority === val ? 'border-umber bg-umber/10 dark:border-crema dark:bg-crema/15 text-umber dark:text-crema' : 'border-umber/15 dark:border-crema/15 text-umber/60 dark:text-crema/60'}">${label}</button>
-      `;
+      const chipCls = (active) => active
+        ? 'bg-umber text-crema dark:bg-crema dark:text-umber'
+        : 'bg-accentPill text-umber/75 dark:bg-crema/10 dark:text-crema/75';
 
       return `
-        <div class="space-y-4 animate-fade-in">
-          <!-- Thanh chuyển đổi nhanh giữa Công việc / Kanban -->
-          <div class="p-1 rounded-2xl bg-accentPill dark:bg-crema/10 grid grid-cols-2 gap-1">
-            <button onclick="switchTab('tasks')" class="py-2 rounded-xl text-xs font-semibold bg-umber text-crema dark:bg-crema dark:text-umber transition">Công việc</button>
-            <button onclick="switchTab('tiktok')" class="py-2 rounded-xl text-xs font-semibold text-umber/70 dark:text-crema/70 transition">Kanban TikTok</button>
+        <div class="space-y-3 animate-fade-in">
+          <!-- Nút chuyển đổi Công việc / Kanban TikTok -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-accentPill dark:bg-crema/10">
+            <button onclick="switchTab('tasks')" class="py-2 rounded-xl text-xs font-bold bg-umber text-crema dark:bg-crema dark:text-umber transition">Công việc</button>
+            <button onclick="switchTab('tiktok')" class="py-2 rounded-xl text-xs font-bold text-umber/75 dark:text-crema/75 transition">Kanban TikTok</button>
           </div>
 
-          <!-- Bộ lọc cuộn ngang -->
-          <div class="space-y-2.5">
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-              ${statusBtn('all', 'Tất cả')}
-              ${statusBtn('active', 'Chưa xong')}
-              ${statusBtn('done', 'Đã xong')}
-              ${dayBtn('today', 'Hôm nay')}
-              ${dayBtn('tomorrow', 'Ngày mai')}
-            </div>
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-              ${priBtn('all', 'Mọi ưu tiên')}
-              ${priBtn('high', 'Ưu tiên Cao')}
-              ${priBtn('medium', 'Trung bình')}
-              ${priBtn('low', 'Thấp')}
-              <select onchange="setFilter('category', this.value)" class="px-3 py-1.5 rounded-full text-xs font-medium bg-transparent border border-umber/15 dark:border-crema/15 text-umber/75 dark:text-crema/75 focus:outline-none">
-                <option value="all" ${filters.category === 'all' ? 'selected' : ''}>Mọi danh mục</option>
-                <option value="Công việc" ${filters.category === 'Công việc' ? 'selected' : ''}>Công việc</option>
-                <option value="Cá nhân" ${filters.category === 'Cá nhân' ? 'selected' : ''}>Cá nhân</option>
-                <option value="Học tập" ${filters.category === 'Học tập' ? 'selected' : ''}>Học tập</option>
-                <option value="Sức khỏe" ${filters.category === 'Sức khỏe' ? 'selected' : ''}>Sức khỏe</option>
-                <option value="TikTok" ${filters.category === 'TikTok' ? 'selected' : ''}>TikTok</option>
-              </select>
-            </div>
+          <!-- Ô tìm kiếm -->
+          <div class="relative">
+            <input type="search" value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; render();" placeholder="Tìm tên công việc, ghi chú, link..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-umber/30 dark:focus:ring-crema/30 placeholder:text-umber/40 dark:placeholder:text-crema/40" />
+            <svg class="w-4 h-4 text-umber/45 dark:text-crema/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
           </div>
 
-          <!-- Danh sách -->
-          <div class="space-y-2.5">
+          <!-- Bộ lọc nhanh (Trạng thái & Ngày) -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button onclick="setFilter('status','all')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.status==='all')}">Tất cả</button>
+            <button onclick="setFilter('status','active')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.status==='active')}">Chưa xong</button>
+            <button onclick="setFilter('status','done')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.status==='done')}">Đã xong</button>
+            <button onclick="setFilter('day','today')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.day==='today')}">Hôm nay</button>
+            <button onclick="setFilter('day','tomorrow')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.day==='tomorrow')}">Ngày mai</button>
+          </div>
+
+          <!-- Bộ lọc Ưu tiên & Danh mục -->
+          <div class="grid grid-cols-2 gap-2">
+            <select onchange="setFilter('priority', this.value)" class="h-9 px-3 rounded-xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none">
+              <option value="all" ${filters.priority==='all'?'selected':''}>Ưu tiên: Tất cả</option>
+              <option value="high" ${filters.priority==='high'?'selected':''}>Ưu tiên: Cao</option>
+              <option value="medium" ${filters.priority==='medium'?'selected':''}>Ưu tiên: TB</option>
+              <option value="low" ${filters.priority==='low'?'selected':''}>Ưu tiên: Thấp</option>
+            </select>
+            <select onchange="setFilter('category', this.value)" class="h-9 px-3 rounded-xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none">
+              <option value="all" ${filters.category==='all'?'selected':''}>Danh mục: Tất cả</option>
+              <option value="Công việc" ${filters.category==='Công việc'?'selected':''}>Công việc</option>
+              <option value="Cá nhân" ${filters.category==='Cá nhân'?'selected':''}>Cá nhân</option>
+              <option value="Học tập" ${filters.category==='Học tập'?'selected':''}>Học tập</option>
+              <option value="Sức khỏe" ${filters.category==='Sức khỏe'?'selected':''}>Sức khỏe</option>
+              <option value="TikTok" ${filters.category==='TikTok'?'selected':''}>TikTok</option>
+            </select>
+          </div>
+
+          <!-- Danh sách công việc -->
+          <div class="space-y-2.5 pt-1">
             ${filtered.length === 0
-              ? `<div class="p-8 text-center rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-sm text-umber/60 dark:text-crema/60">Không có công việc phù hợp bộ lọc.</div>`
+              ? `<div class="p-8 text-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-sm text-umber/60 dark:text-crema/60">Không có công việc nào khớp bộ lọc.</div>`
               : filtered.map(t => renderTaskCard(t)).join('')
             }
           </div>
@@ -1028,7 +1042,7 @@
       `;
     }
 
-    // 4. Màn hình Kanban cho TikTok (mở từ tab Công việc, không thêm tab dưới)
+    // 4. Kanban TikTok (6 cột trạng thái)
     const TIKTOK_COLUMNS = [
       { key: 'idea', title: '💡 Ý tưởng' },
       { key: 'script', title: '✍️ Kịch bản' },
@@ -1038,42 +1052,35 @@
       { key: 'posted', title: '🚀 Đã đăng' }
     ];
 
-    function moveTikTokStatus(id, dir) {
-      const task = tasks.find(t => t.id === id);
-      if (!task) return;
-      const idx = TIKTOK_COLUMNS.findIndex(c => c.key === (task.tiktokStatus || 'idea'));
-      const nextIdx = idx + dir;
-      if (nextIdx < 0 || nextIdx >= TIKTOK_COLUMNS.length) return;
-      task.tiktokStatus = TIKTOK_COLUMNS[nextIdx].key;
-      if (task.tiktokStatus === 'posted') task.completed = true;
-      else task.completed = false;
-      persist();
-      render();
-      showToast(`Đã chuyển sang ${TIKTOK_COLUMNS[nextIdx].title}`);
-    }
+    let tiktokSheetTaskId = null;
 
-    function openNewTikTok(status = 'idea') {
+    function openNewTikTok(statusKey = 'idea') {
       openModal();
       document.getElementById('task-category').value = 'TikTok';
-      document.getElementById('task-tiktok-status').value = status;
       toggleTikTokField();
+      document.getElementById('task-tiktok-status').value = statusKey;
     }
 
     function renderTikTokKanban() {
       const tiktokTasks = tasks.filter(t => t.category === 'TikTok');
       return `
         <div class="space-y-3 animate-fade-in">
-          <!-- Thanh chuyển đổi nhanh giữa Công việc / Kanban -->
-          <div class="p-1 rounded-2xl bg-accentPill dark:bg-crema/10 grid grid-cols-2 gap-1">
-            <button onclick="switchTab('tasks')" class="py-2 rounded-xl text-xs font-semibold text-umber/70 dark:text-crema/70 transition">Công việc</button>
-            <button onclick="switchTab('tiktok')" class="py-2 rounded-xl text-xs font-semibold bg-umber text-crema dark:bg-crema dark:text-umber transition">Kanban TikTok</button>
+          <!-- Nút chuyển đổi Công việc / Kanban TikTok -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-accentPill dark:bg-crema/10">
+            <button onclick="switchTab('tasks')" class="py-2 rounded-xl text-xs font-bold text-umber/75 dark:text-crema/75 transition">Công việc</button>
+            <button onclick="switchTab('tiktok')" class="py-2 rounded-xl text-xs font-bold bg-umber text-crema dark:bg-crema dark:text-umber transition">Kanban TikTok</button>
           </div>
 
-          <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 snap-x snap-mandatory">
+          <div id="tiktok-kanban-board" class="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 snap-x snap-mandatory">
             ${TIKTOK_COLUMNS.map((col, colIdx) => {
               const items = tiktokTasks.filter(t => (t.tiktokStatus || 'idea') === col.key);
               return `
-                <div class="w-[92%] shrink-0 snap-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 p-4 flex flex-col gap-3 min-h-[420px]">
+                <div
+                  data-tiktok-col="${col.key}"
+                  ondragover="event.preventDefault(); this.classList.add('ring-2','ring-accentYellow');"
+                  ondragleave="this.classList.remove('ring-2','ring-accentYellow');"
+                  ondrop="handleTikTokDrop(event, '${col.key}', this)"
+                  class="w-[92%] shrink-0 snap-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 p-4 flex flex-col gap-3 min-h-[420px] transition-shadow">
                   <div class="flex items-center justify-between px-1">
                     <span class="text-sm font-bold">${col.title}</span>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accentPill dark:bg-crema/15 text-umber dark:text-crema">${items.length}</span>
@@ -1083,12 +1090,22 @@
                     ${items.length === 0
                       ? `<div class="p-6 text-center rounded-2xl border border-dashed border-umber/15 dark:border-crema/15 text-xs text-umber/45 dark:text-crema/45">Chưa có content</div>`
                       : items.map(t => `
-                        <div onclick="openModal('${t.id}')" class="p-4 rounded-2xl bg-crema dark:bg-[#192452] border border-umber/10 dark:border-crema/10 space-y-2.5 active:scale-[0.99] transition cursor-pointer">
-                          <p class="text-[15px] font-semibold leading-snug ${t.completed ? 'line-through opacity-50' : ''}">${escapeHtml(t.title)}</p>
-                          ${t.notes ? `<p class="text-xs text-umber/65 dark:text-crema/65 line-clamp-2">${escapeHtml(t.notes)}</p>` : ''}
-                          <div class="flex items-center justify-between gap-2 pt-1">
-                            <span class="text-xs text-umber/55 dark:text-crema/55">${t.date.slice(5).split('-').reverse().join('/')} · ${t.time}</span>
+                        <div
+                          draggable="true"
+                          ondragstart="handleTikTokDragStart(event, '${t.id}')"
+                          ondragend="handleTikTokDragEnd(this)"
+                          ontouchstart="startTikTokTouchDrag(event, '${t.id}', this)"
+                          ontouchmove="moveTikTokTouchDrag(event)"
+                          ontouchend="endTikTokTouchDrag(event)"
+                          ontouchcancel="cancelTikTokTouchDrag()"
+                          oncontextmenu="event.preventDefault();"
+                          onclick="handleTikTokCardClick('${t.id}')"
+                          class="p-4 rounded-2xl bg-crema dark:bg-[#192452] border border-umber/10 dark:border-crema/10 space-y-2 active:scale-[0.98] transition cursor-grab active:cursor-grabbing select-none">
+                          <div class="flex items-start justify-between gap-2">
+                            <p class="text-[15px] font-semibold leading-snug ${t.completed ? 'line-through opacity-50' : ''}">${escapeHtml(t.title)}</p>
+                            <span class="text-xs text-umber/55 dark:text-crema/55 shrink-0 mt-0.5">${t.date.slice(5).split('-').reverse().join('/')}</span>
                           </div>
+                          ${t.notes ? `<p class="text-xs text-umber/65 dark:text-crema/65 line-clamp-2">${escapeHtml(t.notes)}</p>` : ''}
                         </div>
                       `).join('')
                     }
@@ -1103,6 +1120,175 @@
           </div>
         </div>
       `;
+    }
+
+    // Xử lý kéo thả (Drag & Drop) cho Desktop & Mobile/iOS
+    let tiktokDraggedId = null;
+    let tiktokDragTriggered = false;
+    let tiktokTouchTimer = null;
+    let tiktokTouchActive = false;
+    let tiktokGhostEl = null;
+    let tiktokLastColEl = null;
+
+    function handleTikTokDragStart(e, id) {
+      tiktokDraggedId = id;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', id);
+      e.currentTarget.classList.add('opacity-50');
+    }
+
+    function handleTikTokDragEnd(el) {
+      el.classList.remove('opacity-50');
+      tiktokDraggedId = null;
+      document.querySelectorAll('[data-tiktok-col]').forEach(c => c.classList.remove('ring-2', 'ring-accentYellow'));
+    }
+
+    function handleTikTokDrop(e, colKey, colEl) {
+      e.preventDefault();
+      colEl.classList.remove('ring-2', 'ring-accentYellow');
+      const id = e.dataTransfer.getData('text/plain') || tiktokDraggedId;
+      if (id) setTikTokStatus(id, colKey);
+    }
+
+    function startTikTokTouchDrag(e, id, el) {
+      cancelTikTokTouchDrag();
+      tiktokDragTriggered = false;
+      const touch = e.touches[0];
+      if (!touch) return;
+      const startX = touch.clientX;
+      const startY = touch.clientY;
+      tiktokTouchTimer = setTimeout(() => {
+        tiktokTouchActive = true;
+        tiktokDragTriggered = true;
+        tiktokDraggedId = id;
+        if (navigator.vibrate) navigator.vibrate(25);
+        const rect = el.getBoundingClientRect();
+        tiktokGhostEl = el.cloneNode(true);
+        tiktokGhostEl.style.position = 'fixed';
+        tiktokGhostEl.style.left = rect.left + 'px';
+        tiktokGhostEl.style.top = rect.top + 'px';
+        tiktokGhostEl.style.width = rect.width + 'px';
+        tiktokGhostEl.style.zIndex = '9999';
+        tiktokGhostEl.style.opacity = '0.92';
+        tiktokGhostEl.style.pointerEvents = 'none';
+        tiktokGhostEl.style.transform = 'scale(1.03) rotate(1deg)';
+        tiktokGhostEl.style.boxShadow = '0 20px 35px rgba(8,17,62,0.25)';
+        document.body.appendChild(tiktokGhostEl);
+        el.classList.add('opacity-40');
+        tiktokGhostEl.dataset.offsetX = String(startX - rect.left);
+        tiktokGhostEl.dataset.offsetY = String(startY - rect.top);
+      }, 280);
+    }
+
+    function moveTikTokTouchDrag(e) {
+      const touch = e.touches[0];
+      if (!touch) return;
+      if (!tiktokTouchActive) {
+        cancelTikTokTouchDrag();
+        return;
+      }
+      e.preventDefault();
+      if (tiktokGhostEl) {
+        const ox = parseFloat(tiktokGhostEl.dataset.offsetX || '0');
+        const oy = parseFloat(tiktokGhostEl.dataset.offsetY || '0');
+        tiktokGhostEl.style.left = (touch.clientX - ox) + 'px';
+        tiktokGhostEl.style.top = (touch.clientY - oy) + 'px';
+      }
+      const board = document.getElementById('tiktok-kanban-board');
+      if (board) {
+        if (touch.clientX < 55) board.scrollLeft -= 10;
+        else if (touch.clientX > window.innerWidth - 55) board.scrollLeft += 10;
+      }
+      const target = document.elementFromPoint(touch.clientX, touch.clientY);
+      const colEl = target ? target.closest('[data-tiktok-col]') : null;
+      if (tiktokLastColEl && tiktokLastColEl !== colEl) {
+        tiktokLastColEl.classList.remove('ring-2', 'ring-accentYellow');
+      }
+      if (colEl) {
+        colEl.classList.add('ring-2', 'ring-accentYellow');
+        tiktokLastColEl = colEl;
+      }
+    }
+
+    function endTikTokTouchDrag(e) {
+      if (tiktokTouchTimer) {
+        clearTimeout(tiktokTouchTimer);
+        tiktokTouchTimer = null;
+      }
+      if (!tiktokTouchActive) return;
+      const touch = e.changedTouches[0];
+      const target = touch ? document.elementFromPoint(touch.clientX, touch.clientY) : null;
+      const colEl = target ? target.closest('[data-tiktok-col]') : null;
+      const targetKey = colEl ? colEl.dataset.tiktokCol : null;
+      const id = tiktokDraggedId;
+      cleanupTikTokTouchDrag();
+      if (id && targetKey) {
+        setTikTokStatus(id, targetKey);
+      }
+    }
+
+    function cancelTikTokTouchDrag() {
+      if (tiktokTouchTimer) {
+        clearTimeout(tiktokTouchTimer);
+        tiktokTouchTimer = null;
+      }
+      if (tiktokTouchActive) cleanupTikTokTouchDrag();
+    }
+
+    function cleanupTikTokTouchDrag() {
+      tiktokTouchActive = false;
+      tiktokDraggedId = null;
+      if (tiktokGhostEl) {
+        tiktokGhostEl.remove();
+        tiktokGhostEl = null;
+      }
+      if (tiktokLastColEl) {
+        tiktokLastColEl.classList.remove('ring-2', 'ring-accentYellow');
+        tiktokLastColEl = null;
+      }
+      document.querySelectorAll('[data-tiktok-col]').forEach(c => c.classList.remove('ring-2', 'ring-accentYellow'));
+      document.querySelectorAll('.opacity-40').forEach(el => el.classList.remove('opacity-40'));
+    }
+
+    function handleTikTokCardClick(id) {
+      if (tiktokDragTriggered) {
+        tiktokDragTriggered = false;
+        return;
+      }
+      openModal(id);
+    }
+
+    function openTikTokStatusSheet(id) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      tiktokSheetTaskId = id;
+      document.getElementById('tiktok-sheet-title').textContent = task.title;
+      const currentStatus = task.tiktokStatus || 'idea';
+      document.getElementById('tiktok-sheet-options').innerHTML = TIKTOK_COLUMNS.map(col => `
+        <button onclick="setTikTokStatus('${id}', '${col.key}')" class="py-3 px-3 rounded-2xl text-xs font-semibold text-left transition active:scale-95 ${
+          col.key === currentStatus
+            ? 'bg-umber text-crema dark:bg-accentYellow dark:text-umber'
+            : 'bg-accentPill dark:bg-crema/10 text-umber dark:text-crema'
+        }">${col.title}</button>
+      `).join('');
+      document.getElementById('tiktok-status-sheet').classList.remove('hidden');
+    }
+
+    function closeTikTokStatusSheet() {
+      document.getElementById('tiktok-status-sheet').classList.add('hidden');
+      tiktokSheetTaskId = null;
+    }
+
+    function setTikTokStatus(id, statusKey) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      task.tiktokStatus = statusKey;
+      task.completed = (statusKey === 'posted');
+      persist();
+      closeTikTokStatusSheet();
+      render();
+      const col = TIKTOK_COLUMNS.find(c => c.key === statusKey);
+      showToast(`Đã chuyển sang ${col ? col.title : statusKey}`);
     }
 
     function renderTaskCard(t) {
