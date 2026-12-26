@@ -18,17 +18,20 @@
             display: ['"Comfortaa"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
           colors: {
-            umber: '#231F1E',
-            crema: '#FAF3E6',
-            paper: '#F4EBDC',
+            umber: '#08113E',
+            crema: '#F8F9FC',
+            paper: '#FFFFFF',
+            accentYellow: '#F5B800',
+            accentPill: '#EEF1FA',
+            accentGreen: '#2E7D32',
             ios: {
-              bg: '#FAF3E6',
-              card: '#FFFDF9',
-              darkBg: '#191615',
-              darkCard: '#262120',
-              darkSecondary: '#332C2A',
-              border: '#E6D9C6',
-              darkBorder: '#3D3533'
+              bg: '#F8F9FC',
+              card: '#FFFFFF',
+              darkBg: '#070C24',
+              darkCard: '#10183A',
+              darkSecondary: '#192452',
+              border: '#DCE2F2',
+              darkBorder: '#243269'
             }
           }
         }
@@ -71,34 +74,34 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 1.8px solid #231F1E;
+      border: 1.8px solid #08113E;
       display: grid;
       place-content: center;
       transition: all 0.2s ease;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .dark .custom-check { border-color: #EFE5D5; }
+    .dark .custom-check { border-color: #DCE2F2; }
     .custom-check::before {
       content: "";
       width: 10px;
       height: 6px;
-      border-left: 2.2px solid #FAF3E6;
-      border-bottom: 2.2px solid #FAF3E6;
+      border-left: 2.2px solid #FFFFFF;
+      border-bottom: 2.2px solid #FFFFFF;
       transform: rotate(-45deg) scale(0);
       margin-top: -2px;
       transition: transform 0.15s ease-in-out;
     }
     .dark .custom-check::before {
-      border-color: #191615;
+      border-color: #070C24;
     }
     .custom-check:checked {
-      background-color: #231F1E;
-      border-color: #231F1E;
+      background-color: #08113E;
+      border-color: #08113E;
     }
     .dark .custom-check:checked {
-      background-color: #FAF3E6;
-      border-color: #FAF3E6;
+      background-color: #DCE2F2;
+      border-color: #DCE2F2;
     }
     .custom-check:checked::before { transform: rotate(-45deg) scale(1); }
 
@@ -120,23 +123,23 @@
     }
   </style>
 </head>
-<body class="bg-crema dark:bg-[#191615] text-umber dark:text-crema min-h-screen flex justify-center selection:bg-umber selection:text-crema">
+<body class="bg-crema dark:bg-[#070C24] text-umber dark:text-crema min-h-screen flex justify-center selection:bg-umber selection:text-crema">
 
   <!-- Khung mô phỏng màn hình iPhone trên Desktop, full width trên Mobile -->
-  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-crema dark:bg-[#191615] sm:border-x sm:border-umber/15 dark:sm:border-crema/15">
+  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-crema dark:bg-[#070C24] sm:border-x sm:border-umber/15 dark:sm:border-crema/15">
 
     <!-- Header cố định -->
-    <header class="sticky top-0 z-30 bg-crema/90 dark:bg-[#191615]/90 backdrop-blur-xl border-b border-umber/15 dark:border-crema/15 safe-top">
+    <header class="sticky top-0 z-30 bg-crema/90 dark:bg-[#070C24]/90 backdrop-blur-xl border-b border-umber/15 dark:border-crema/15 safe-top">
       <div class="px-5 py-3.5 flex items-center justify-between">
         <div>
           <p id="current-date" class="text-[11px] font-semibold uppercase tracking-widest text-umber/65 dark:text-crema/65"></p>
-          <h1 id="header-title" class="text-[28px] leading-tight font-bold tracking-tight mt-0.5">Hello, Ms Hien 🫶🏻</h1>
+          <h1 id="header-title" class="text-[28px] leading-tight font-bold tracking-tight mt-0.5">Hello, Ms Hien 🪄</h1>
         </div>
         <div class="flex items-center gap-2">
           <!-- Nút chuyển Dark/Light Mode -->
-          <button onclick="toggleTheme()" aria-label="Đổi giao diện" class="w-9 h-9 rounded-full flex items-center justify-center bg-umber/10 dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">
-            <svg id="theme-icon-sun" class="w-4.5 h-4.5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-            <svg id="theme-icon-moon" class="w-4.5 h-4.5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <button onclick="toggleTheme()" aria-label="Đổi giao diện" class="w-9 h-9 rounded-full flex items-center justify-center bg-accentPill dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">
+            <svg id="theme-icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="theme-icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           </button>
         </div>
       </div>
@@ -148,14 +151,14 @@
     </main>
 
     <!-- Nút Quick Add (+) nổi -->
-    <button onclick="openModal()" aria-label="Thêm công việc mới" class="fixed bottom-28 right-5 sm:right-[calc(50%-204px)] z-40 w-14 h-14 rounded-full bg-umber dark:bg-crema text-crema dark:text-umber shadow-xl shadow-umber/25 dark:shadow-black/30 flex items-center justify-center active:scale-90 transition">
+    <button onclick="openModal()" aria-label="Thêm công việc mới" class="fixed bottom-28 right-5 sm:right-[calc(50%-204px)] z-40 w-14 h-14 rounded-full bg-umber dark:bg-accentYellow text-crema dark:text-umber shadow-xl shadow-umber/25 dark:shadow-black/30 flex items-center justify-center active:scale-90 transition">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
       </svg>
     </button>
 
     <!-- Thanh điều hướng dưới cùng (Bottom Tab Bar chuẩn iOS) -->
-    <nav class="fixed bottom-0 w-full max-w-md z-30 bg-paper/95 dark:bg-[#231F1E]/95 backdrop-blur-xl border-t border-umber/15 dark:border-crema/15 pb-[max(22px,env(safe-area-inset-bottom))]">
+    <nav class="fixed bottom-0 w-full max-w-md z-30 bg-paper/95 dark:bg-[#10183A]/95 backdrop-blur-xl border-t border-umber/15 dark:border-crema/15 pb-[max(22px,env(safe-area-inset-bottom))]">
       <div class="grid grid-cols-4 h-16 px-2 pt-1">
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn flex flex-col items-center justify-center gap-1 text-umber dark:text-crema transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
@@ -182,7 +185,7 @@
     <!-- Modal Thêm / Chỉnh sửa Công việc -->
     <div id="task-modal" class="fixed inset-0 z-50 hidden">
       <div onclick="closeModal()" class="absolute inset-0 bg-umber/45 backdrop-blur-[2px]"></div>
-      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#FFFDF9] dark:bg-[#262120] rounded-t-3xl p-5 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto no-scrollbar safe-bottom border-t border-umber/15 dark:border-crema/15">
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-[#10183A] rounded-t-3xl p-5 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto no-scrollbar safe-bottom border-t border-umber/15 dark:border-crema/15">
         <div class="w-10 h-1 bg-umber/25 dark:bg-crema/25 rounded-full mx-auto mb-4"></div>
         <div class="flex items-center justify-between mb-4">
           <h2 id="modal-title" class="text-lg font-bold">Việc mới</h2>
@@ -227,6 +230,36 @@
             </div>
           </div>
 
+          <!-- Lặp lại & Ghim -->
+          <div class="grid grid-cols-2 gap-3 items-end">
+            <div class="min-w-0">
+              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Lặp lại</label>
+              <select id="task-repeat" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
+                <option value="none" selected>Không lặp</option>
+          <!-- Lặp lại -->
+          <div class="min-w-0">
+            <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Lặp lại</label>
+            <select id="task-repeat" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
+              <option value="none" selected>Không lặp</option>
+              <option value="daily">Hàng ngày</option>
+              <option value="weekly">Hàng tuần</option>
+              <option value="monthly">Hàng tháng</option>
+              <option value="yearly">Hàng năm</option>
+            </select>
+          </div>
+
+          <!-- Ghi chú & liên kết -->
+          <div class="space-y-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Ghi chú</label>
+              <textarea id="task-notes" rows="2" placeholder="Chi tiết, checklist chuẩn bị..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm focus:outline-none placeholder:text-umber/40 dark:placeholder:text-crema/40 resize-none"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Liên kết đính kèm</label>
+              <input type="url" id="task-link" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm focus:outline-none placeholder:text-umber/40 dark:placeholder:text-crema/40" />
+            </div>
+          </div>
+
           <!-- Subtasks (Checklist) -->
           <div>
             <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Việc nhỏ (Subtasks)</label>
@@ -237,11 +270,14 @@
             </div>
           </div>
 
-          <div class="pt-2 flex gap-2">
-            <button type="button" id="delete-task-btn" onclick="deleteCurrentTask()" class="hidden px-4 py-3 rounded-2xl bg-red-500/10 text-red-600 dark:text-red-300 text-sm font-semibold active:scale-95 transition">
+          <div class="pt-2 flex items-center gap-2">
+            <button type="button" id="delete-task-btn" onclick="deleteCurrentTask()" class="hidden px-4 py-3 rounded-2xl bg-red-500/10 text-red-600 dark:text-red-300 text-sm font-semibold active:scale-95 transition shrink-0">
               Xóa
             </button>
-            <button type="submit" class="flex-1 py-3 rounded-2xl bg-umber dark:bg-crema text-crema dark:text-umber text-sm font-semibold active:scale-[0.98] transition">
+            <button type="button" id="export-ics-btn" onclick="exportCurrentTaskICS()" class="hidden px-4 py-3 rounded-2xl bg-accentPill dark:bg-crema/15 text-umber dark:text-crema text-sm font-semibold active:scale-95 transition shrink-0">
+              .ICS
+            </button>
+            <button type="submit" class="flex-1 py-3 rounded-2xl bg-umber dark:bg-crema text-crema dark:text-umber text-sm font-semibold active:scale-[0.98] transition whitespace-nowrap">
               Lưu công việc
             </button>
           </div>
@@ -262,6 +298,7 @@
     const THEME_KEY = 'taskflow_theme_v1';
 
     let currentTab = 'dashboard';
+    let searchQuery = '';
     let filters = { status: 'all', priority: 'all', category: 'all' };
     let draftSubtasks = [];
     let selectedCalendarDate = new Date().toISOString().split('T')[0];
@@ -398,12 +435,30 @@
 
     function getPriorityBadge(priority) {
       if (priority === 'high') {
-        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-umber text-crema dark:bg-crema dark:text-umber">Cao</span>`;
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-accentYellow text-umber border border-accentYellow">Cao</span>`;
       }
       if (priority === 'medium') {
-        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-umber/15 text-umber dark:bg-crema/15 dark:text-crema">TB</span>`;
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-accentPill text-umber border border-umber/15 dark:bg-[#192452] dark:text-crema dark:border-crema/20">TB</span>`;
       }
-      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium border border-umber/25 dark:border-crema/25 text-umber/65 dark:text-crema/65">Thấp</span>`;
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-transparent text-umber/75 border border-umber/25 dark:text-crema/75 dark:border-crema/25">Thấp</span>`;
+    }
+
+    function getRepeatLabel(repeat) {
+      const map = { daily: 'Hàng ngày', weekly: 'Hàng tuần', monthly: 'Hàng tháng', yearly: 'Hàng năm' };
+      return map[repeat] || '';
+    }
+
+    function getNextRepeatDate(dateStr, repeat) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      if (repeat === 'daily') dt.setDate(dt.getDate() + 1);
+      else if (repeat === 'weekly') dt.setDate(dt.getDate() + 7);
+      else if (repeat === 'monthly') dt.setMonth(dt.getMonth() + 1);
+      else if (repeat === 'yearly') dt.setFullYear(dt.getFullYear() + 1);
+      const yy = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getDate()).padStart(2, '0');
+      return `${yy}-${mm}-${dd}`;
     }
 
     // ==========================================
@@ -412,8 +467,8 @@
     function switchTab(tab) {
       currentTab = tab;
       const titles = {
-        dashboard: 'Tổng quan',
-        timeline: 'Timeline',
+        dashboard: 'Hello, Ms Hien 🪄',
+        timeline: 'Timeline hôm nay',
         calendar: 'Lịch công việc',
         tasks: 'Công việc'
       };
@@ -468,6 +523,23 @@
       const overdueCount = tasks.filter(t => !t.completed && new Date(`${t.date}T${t.time}:00`) < new Date()).length;
       const highPending = tasks.filter(t => !t.completed && t.priority === 'high').length;
 
+      // Dữ liệu biểu đồ phân bổ theo mức độ ưu tiên & danh mục
+      const priCounts = {
+        high: tasks.filter(t => t.priority === 'high').length,
+        medium: tasks.filter(t => t.priority === 'medium').length,
+        low: tasks.filter(t => t.priority === 'low').length
+      };
+      const categories = ['Công việc', 'Cá nhân', 'Học tập', 'Sức khỏe'];
+      const catStats = categories.map(cat => {
+        const list = tasks.filter(t => t.category === cat);
+        const done = list.filter(t => t.completed).length;
+        const rate = list.length ? Math.round((done / list.length) * 100) : 0;
+        return { cat, total: list.length, done, rate };
+      });
+      const totalTasks = tasks.length || 1;
+      const highDeg = Math.round((priCounts.high / totalTasks) * 360);
+      const medDeg = Math.round((priCounts.medium / totalTasks) * 360);
+
       const upcoming = tasks
         .filter(t => !t.completed)
         .sort((a, b) => {
@@ -480,33 +552,67 @@
 
       return `
         <div class="space-y-4 animate-fade-in">
-          <!-- Thẻ tiến độ hôm nay -->
-          <div class="p-5 rounded-3xl bg-umber dark:bg-crema text-crema dark:text-umber shadow-lg shadow-umber/15">
-            <div class="flex items-center justify-between mb-3">
+          <!-- Khối thống nhất: Tiến độ + Biểu đồ thông minh -->
+          <div class="p-5 rounded-3xl bg-umber dark:bg-[#192452] text-crema shadow-lg shadow-umber/15 space-y-4">
+            <div class="flex items-start justify-between gap-3">
               <div>
-                <p class="text-[11px] uppercase tracking-widest opacity-75 font-semibold">Tiến độ công việc</p>
-                <h2 class="text-2xl font-bold mt-1">${completedAll}/${tasks.length} công việc</h2>
+                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-accentYellow text-umber text-[10px] font-bold uppercase tracking-wide">
+                  <span>Tiến độ tổng thể</span>
+                </div>
+                <h2 class="text-2xl font-bold mt-2">${completedAll}/${tasks.length} công việc</h2>
+                <p class="text-[11px] text-crema/70 mt-0.5">${todayTasks.length} việc hôm nay · ${highPending} ưu tiên cao</p>
               </div>
-              <div class="text-3xl font-bold tracking-tight">${pct}%</div>
+              <div class="text-right">
+                <div class="text-3xl font-bold tracking-tight text-accentYellow">${pct}%</div>
+                <span class="text-[10px] text-crema/65">Hoàn thành</span>
+              </div>
             </div>
-            <div class="w-full h-2 rounded-full bg-crema/20 dark:bg-umber/15 overflow-hidden">
-              <div class="h-full rounded-full bg-crema dark:bg-umber transition-all duration-500" style="width: ${pct}%"></div>
-            </div>
-          </div>
 
-          <!-- Chỉ số nhanh -->
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="p-3.5 rounded-2xl bg-[#FFFDF9] dark:bg-[#262120] border border-umber/15 dark:border-crema/15 text-center">
-              <p class="text-xl font-bold">${todayTasks.length}</p>
-              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Hôm nay</p>
+            <div class="w-full h-2 rounded-full bg-crema/20 overflow-hidden">
+              <div class="h-full rounded-full bg-accentYellow transition-all duration-500" style="width: ${pct}%"></div>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-center">
-              <p class="text-xl font-bold ${overdueCount > 0 ? 'text-red-500' : ''}">${overdueCount}</p>
-              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Quá hạn</p>
+
+            <!-- Biểu đồ gộp bên trong thẻ tiến độ -->
+            <div class="pt-3 border-t border-crema/15 flex items-center gap-4">
+              <div class="w-20 h-20 rounded-full shrink-0 relative flex items-center justify-center" style="background: conic-gradient(#F5B800 0deg ${highDeg}deg, #DCE2F2 ${highDeg}deg ${highDeg + medDeg}deg, rgba(248,249,252,0.22) ${highDeg + medDeg}deg 360deg);">
+                <div class="w-14 h-14 rounded-full bg-umber dark:bg-[#192452] flex flex-col items-center justify-center">
+                  <span class="text-xs font-bold text-accentYellow">${priCounts.high}</span>
+                  <span class="text-[9px] text-crema/70">Cao</span>
+                </div>
+              </div>
+              <div class="flex-1 grid grid-cols-2 gap-x-3 gap-y-2 text-[11px]">
+                <div class="flex items-center justify-between bg-crema/10 px-2.5 py-1.5 rounded-xl">
+                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-accentYellow"></span>Cao</span>
+                  <span class="font-bold">${priCounts.high}</span>
+                </div>
+                <div class="flex items-center justify-between bg-crema/10 px-2.5 py-1.5 rounded-xl">
+                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#DCE2F2]"></span>TB</span>
+                  <span class="font-bold">${priCounts.medium}</span>
+                </div>
+                <div class="flex items-center justify-between bg-crema/10 px-2.5 py-1.5 rounded-xl">
+                  <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-crema/40"></span>Thấp</span>
+                  <span class="font-bold">${priCounts.low}</span>
+                </div>
+                <div class="flex items-center justify-between bg-crema/10 px-2.5 py-1.5 rounded-xl">
+                  <span class="text-crema/75">Quá hạn</span>
+                  <span class="font-bold ${overdueCount > 0 ? 'text-amber-300' : ''}">${overdueCount}</span>
+                </div>
+              </div>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-center">
-              <p class="text-xl font-bold">${highPending}</p>
-              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Ưu tiên cao</p>
+
+            <!-- Thanh tiến độ danh mục gọn trong cùng card -->
+            <div class="pt-3 border-t border-crema/15 grid grid-cols-2 gap-2.5">
+              ${catStats.map(s => `
+                <div class="bg-crema/10 rounded-2xl p-2.5 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-semibold truncate">${s.cat}</span>
+                    <span class="text-crema/75">${s.rate}%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-crema/15 overflow-hidden">
+                    <div class="h-full rounded-full bg-accentYellow transition-all duration-300" style="width: ${s.rate}%"></div>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </div>
 
@@ -650,12 +756,17 @@
 
     // 3. Màn hình Danh sách công việc + Bộ lọc
     function renderTasksView() {
+      const q = searchQuery.trim().toLowerCase();
       const filtered = tasks
         .filter(t => {
           if (filters.status === 'active' && t.completed) return false;
           if (filters.status === 'done' && !t.completed) return false;
           if (filters.priority !== 'all' && t.priority !== filters.priority) return false;
           if (filters.category !== 'all' && t.category !== filters.category) return false;
+          if (q) {
+            const hay = `${t.title} ${t.category} ${t.notes || ''} ${t.link || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
           return true;
         })
         .sort((a, b) => {
@@ -676,6 +787,16 @@
 
       return `
         <div class="space-y-4 animate-fade-in">
+          <!-- Tìm kiếm nhanh & Sao lưu/Khôi phục JSON -->
+          <div class="flex items-center gap-2">
+            <input type="search" value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; render();" placeholder="Tìm tên, ghi chú, link..." class="flex-1 px-3.5 py-2 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none placeholder:text-umber/40 dark:placeholder:text-crema/40" />
+            <button onclick="exportJSON()" class="px-3 py-2 rounded-2xl bg-accentPill dark:bg-crema/15 text-umber dark:text-crema text-[11px] font-semibold active:scale-95 transition">Xuất</button>
+            <label class="px-3 py-2 rounded-2xl bg-accentPill dark:bg-crema/15 text-umber dark:text-crema text-[11px] font-semibold active:scale-95 transition cursor-pointer">
+              Nhập
+              <input type="file" accept="application/json" onchange="importJSON(event)" class="hidden" />
+            </label>
+          </div>
+
           <!-- Bộ lọc cuộn ngang -->
           <div class="space-y-2.5">
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
@@ -713,9 +834,10 @@
       const deadline = getDeadlineStatus(t);
       const subTotal = t.subtasks ? t.subtasks.length : 0;
       const subDone = subTotal > 0 ? t.subtasks.filter(s => s.done).length : 0;
+      const repeatText = getRepeatLabel(t.repeat);
 
       return `
-        <div onclick="openModal('${t.id}')" class="p-4 rounded-2xl bg-[#FFFDF9] dark:bg-[#262120] border border-umber/15 dark:border-crema/15 active:scale-[0.99] transition cursor-pointer">
+        <div onclick="openModal('${t.id}')" class="p-4 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 active:scale-[0.99] transition cursor-pointer">
           <div class="flex items-start gap-3">
             <input type="checkbox" ${t.completed ? 'checked' : ''} onclick="event.stopPropagation(); toggleTask('${t.id}')" class="custom-check mt-0.5" />
             <div class="flex-1 min-w-0">
@@ -723,9 +845,12 @@
                 <p class="text-[15px] font-semibold leading-snug ${t.completed ? 'line-through text-umber/40 dark:text-crema/40' : ''}">${escapeHtml(t.title)}</p>
                 <span class="text-[11px] shrink-0 mt-0.5 ${deadline.cls}">${deadline.label}</span>
               </div>
+              ${t.notes ? `<p class="text-xs text-umber/65 dark:text-crema/65 mt-1 line-clamp-2">${escapeHtml(t.notes)}</p>` : ''}
+              ${t.link ? `<a href="${escapeHtml(t.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block text-[11px] text-blue-600 dark:text-blue-300 underline mt-1 truncate max-w-full">${escapeHtml(t.link)}</a>` : ''}
               <div class="flex flex-wrap items-center gap-2 mt-2">
                 ${getPriorityBadge(t.priority)}
                 <span class="text-[11px] text-umber/55 dark:text-crema/55">• ${t.category}</span>
+                ${repeatText ? `<span class="text-[11px] text-umber/55 dark:text-crema/55">• ↻ ${repeatText}</span>` : ''}
                 ${subTotal > 0 ? `<span class="text-[11px] font-medium text-umber/65 dark:text-crema/65 ml-auto">${subDone}/${subTotal} bước</span>` : ''}
               </div>
             </div>
@@ -745,16 +870,32 @@
     function toggleTask(id) {
       const task = tasks.find(t => t.id === id);
       if (task) {
+        const wasCompleted = task.completed;
         task.completed = !task.completed;
+
+        if (!wasCompleted && task.completed && task.repeat && task.repeat !== 'none') {
+          const nextDate = getNextRepeatDate(task.date, task.repeat);
+          tasks.push({
+            ...JSON.parse(JSON.stringify(task)),
+            id: 't_' + Date.now(),
+            date: nextDate,
+            completed: false,
+            subtasks: (task.subtasks || []).map(s => ({ ...s, done: false }))
+          });
+          showToast(`Đã tạo kỳ lặp lại ngày ${nextDate}`);
+        } else {
+          showToast(task.completed ? 'Đã hoàn thành' : 'Đã mở lại công việc');
+        }
+
         persist();
         render();
-        showToast(task.completed ? 'Đã hoàn thành' : 'Đã mở lại công việc');
       }
     }
 
     function openModal(id = null) {
       const modal = document.getElementById('task-modal');
       const deleteBtn = document.getElementById('delete-task-btn');
+      const icsBtn = document.getElementById('export-ics-btn');
       const titleEl = document.getElementById('modal-title');
 
       if (id) {
@@ -767,8 +908,12 @@
         document.getElementById('task-category').value = task.category;
         document.getElementById('task-date').value = task.date;
         document.getElementById('task-time').value = task.time;
+        document.getElementById('task-repeat').value = task.repeat || 'none';
+        document.getElementById('task-notes').value = task.notes || '';
+        document.getElementById('task-link').value = task.link || '';
         draftSubtasks = JSON.parse(JSON.stringify(task.subtasks || []));
         deleteBtn.classList.remove('hidden');
+        icsBtn.classList.remove('hidden');
       } else {
         titleEl.textContent = 'Việc mới';
         document.getElementById('task-form').reset();
@@ -777,8 +922,10 @@
         const now = new Date();
         now.setHours(now.getHours() + 1, 0, 0, 0);
         document.getElementById('task-time').value = now.toTimeString().slice(0, 5);
+        document.getElementById('task-repeat').value = 'none';
         draftSubtasks = [];
         deleteBtn.classList.add('hidden');
+        icsBtn.classList.add('hidden');
       }
 
       renderDraftSubtasks();
@@ -818,6 +965,9 @@
         category: document.getElementById('task-category').value,
         date: document.getElementById('task-date').value,
         time: document.getElementById('task-time').value,
+        repeat: document.getElementById('task-repeat').value,
+        notes: document.getElementById('task-notes').value.trim(),
+        link: document.getElementById('task-link').value.trim(),
         subtasks: draftSubtasks
       };
 
@@ -833,6 +983,66 @@
       persist();
       closeModal();
       render();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(tasks, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `taskflow-backup-${getTodayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file JSON');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed)) throw new Error('Invalid format');
+          tasks = parsed;
+          persist();
+          render();
+          showToast('Đã nhập dữ liệu thành công');
+        } catch (err) {
+          showToast('File JSON không hợp lệ');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function exportCurrentTaskICS() {
+      const id = document.getElementById('task-id').value;
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      const dtStart = `${task.date.replace(/-/g, '')}T${task.time.replace(':', '')}00`;
+      const desc = [task.notes, task.link].filter(Boolean).join('\\n').replace(/\n/g, '\\n');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//TaskFlow//iOS//VI',
+        'BEGIN:VEVENT',
+        `UID:${task.id}@taskflow`,
+        `DTSTART:${dtStart}`,
+        `SUMMARY:${task.title.replace(/,/g, '\\,')}`,
+        `DESCRIPTION:${desc}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${task.id}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã xuất file .ICS');
     }
 
     function deleteCurrentTask() {
