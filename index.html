@@ -57,8 +57,8 @@
 
     /* Hiệu ứng chuyển tab và modal mượt mà */
     @keyframes slideUp {
-      from { transform: translateY(100%); opacity: 0.5; }
-      to { transform: translateY(0); opacity: 1; }
+      from { transform: translate(-50%, 100%); opacity: 0.5; }
+      to { transform: translate(-50%, 0); opacity: 1; }
     }
     .animate-slide-up { animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
 
@@ -120,6 +120,14 @@
     input[type="time"]::-webkit-date-and-time-value {
       text-align: left;
       margin: 0;
+    }
+
+    /* Chống iOS Safari tự động zoom khi chạm vào ô nhập liệu (bắt buộc >= 16px) */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    html, body {
+      touch-action: manipulation;
     }
   </style>
 </head>
@@ -212,13 +220,26 @@
             </div>
             <div class="min-w-0">
               <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Danh mục</label>
-              <select id="task-category" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
+              <select id="task-category" onchange="toggleTikTokField()" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
                 <option value="Công việc">Công việc</option>
                 <option value="Cá nhân">Cá nhân</option>
                 <option value="Học tập">Học tập</option>
                 <option value="Sức khỏe">Sức khỏe</option>
+                <option value="TikTok">TikTok</option>
               </select>
             </div>
+          </div>
+
+          <div id="tiktok-status-wrap" class="hidden">
+            <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Trạng thái Content TikTok</label>
+            <select id="task-tiktok-status" class="w-full h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
+              <option value="idea">💡 Ý tưởng</option>
+              <option value="script">✍️ Kịch bản</option>
+              <option value="filming">🎬 Đang quay</option>
+              <option value="editing">✂️ Đang edit</option>
+              <option value="scheduled">📅 Chờ đăng</option>
+              <option value="posted">🚀 Đã đăng</option>
+            </select>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -338,8 +359,9 @@
     const NAME_KEY = 'taskflow_user_greeting_v1';
 
     let currentTab = 'dashboard';
+    let timelineDay = 'today'; // 'today' | 'tomorrow'
     let searchQuery = '';
-    let filters = { status: 'all', priority: 'all', category: 'all' };
+    let filters = { status: 'all', priority: 'all', category: 'all', day: 'all' };
     let draftSubtasks = [];
     let selectedCalendarDate = new Date().toISOString().split('T')[0];
     let calendarMonth = new Date().getMonth();
@@ -348,6 +370,12 @@
     function getTodayStr() {
       const now = new Date();
       return now.toISOString().split('T')[0];
+    }
+
+    function getTomorrowStr() {
+      const d = new Date();
+      d.setDate(d.getDate() + 1);
+      return d.toISOString().split('T')[0];
     }
 
     // Dữ liệu mẫu ban đầu nếu LocalStorage trống
@@ -511,6 +539,28 @@
       return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-transparent text-umber/75 border border-umber/25 dark:text-crema/75 dark:border-crema/25">Thấp</span>`;
     }
 
+    function getTikTokStatusBadge(status) {
+      const map = {
+        idea: { label: '💡 Ý tưởng', cls: 'bg-accentPill text-umber dark:bg-crema/15 dark:text-crema' },
+        script: { label: '✍️ Kịch bản', cls: 'bg-accentPill text-umber dark:bg-crema/15 dark:text-crema' },
+        filming: { label: '🎬 Đang quay', cls: 'bg-accentYellow/25 text-umber dark:bg-accentYellow/20 dark:text-accentYellow' },
+        editing: { label: '✂️ Đang edit', cls: 'bg-accentYellow/25 text-umber dark:bg-accentYellow/20 dark:text-accentYellow' },
+        scheduled: { label: '📅 Chờ đăng', cls: 'bg-umber/10 text-umber dark:bg-crema/20 dark:text-crema' },
+        posted: { label: '🚀 Đã đăng', cls: 'bg-umber text-crema dark:bg-crema dark:text-umber' }
+      };
+      const item = map[status] || map.idea;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ${item.cls}">${item.label}</span>`;
+    }
+
+    function toggleTikTokField() {
+      const cat = document.getElementById('task-category').value;
+      const wrap = document.getElementById('tiktok-status-wrap');
+      if (wrap) {
+        if (cat === 'TikTok') wrap.classList.remove('hidden');
+        else wrap.classList.add('hidden');
+      }
+    }
+
     function getRepeatLabel(repeat) {
       const map = { daily: 'Hàng ngày', weekly: 'Hàng tuần', monthly: 'Hàng tháng', yearly: 'Hàng năm' };
       return map[repeat] || '';
@@ -536,14 +586,16 @@
       currentTab = tab;
       const titles = {
         dashboard: userGreeting,
-        timeline: 'Timeline hôm nay',
+        timeline: timelineDay === 'tomorrow' ? 'Timeline ngày mai' : 'Timeline hôm nay',
         calendar: 'Lịch công việc',
-        tasks: 'Công việc'
+        tasks: 'Công việc',
+        tiktok: 'Kanban TikTok'
       };
-      document.getElementById('header-title').textContent = titles[tab];
+      document.getElementById('header-title').textContent = titles[tab] || userGreeting;
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        if (btn.dataset.tab === tab) {
+        const isActive = btn.dataset.tab === tab || (tab === 'tiktok' && btn.dataset.tab === 'tasks');
+        if (isActive) {
           btn.classList.remove('text-umber/45', 'dark:text-crema/45');
           btn.classList.add('text-umber', 'dark:text-crema');
         } else {
@@ -566,6 +618,8 @@
         container.innerHTML = renderTimeline();
       } else if (currentTab === 'calendar') {
         container.innerHTML = renderCalendar();
+      } else if (currentTab === 'tiktok') {
+        container.innerHTML = renderTikTokKanban();
       } else {
         container.innerHTML = renderTasksView();
       }
@@ -574,7 +628,9 @@
     // 1. Màn hình Tổng quan (Dashboard)
     function renderDashboard() {
       const today = getTodayStr();
+      const tomorrow = getTomorrowStr();
       const todayTasks = tasks.filter(t => t.date === today);
+      const tomorrowTasks = tasks.filter(t => t.date === tomorrow);
       const completedAll = tasks.filter(t => t.completed).length;
 
       // Tính % tiến độ chính xác trên tổng số công việc (có cộng dồn tiến độ của subtasks)
@@ -597,7 +653,7 @@
         medium: tasks.filter(t => t.priority === 'medium').length,
         low: tasks.filter(t => t.priority === 'low').length
       };
-      const categories = ['Công việc', 'Cá nhân', 'Học tập', 'Sức khỏe'];
+      const categories = ['Công việc', 'Cá nhân', 'Học tập', 'Sức khỏe', 'TikTok'];
       const catStats = categories.map(cat => {
         const list = tasks.filter(t => t.category === cat);
         const done = list.filter(t => t.completed).length;
@@ -618,8 +674,24 @@
         })
         .slice(0, 5);
 
+      const q = searchQuery.trim().toLowerCase();
+      const searchResults = q
+        ? tasks.filter(t => {
+            const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
+            return hay.includes(q);
+          })
+        : upcoming;
+
       return `
         <div class="space-y-4 animate-fade-in">
+          <!-- Ô tìm kiếm nhanh ngay trên trang Tổng quan -->
+          <div class="relative">
+            <input id="dashboard-search-input" type="search" value="${escapeHtml(searchQuery)}" oninput="handleDashboardSearch(this.value)" placeholder="Tìm tên công việc, ghi chú, link..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-umber/30 dark:focus:ring-crema/30 placeholder:text-umber/40 dark:placeholder:text-crema/40" />
+            <svg class="w-4 h-4 text-umber/45 dark:text-crema/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+          </div>
+
           <!-- Khối thống nhất: Tiến độ + Biểu đồ thông minh -->
           <div class="p-5 rounded-3xl bg-umber dark:bg-[#192452] text-crema shadow-lg shadow-umber/15 space-y-4">
             <div class="flex items-start justify-between gap-3">
@@ -671,64 +743,112 @@
             </div>
           </div>
 
-          <!-- Chỉ số nhanh -->
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-center">
-              <p class="text-xl font-bold">${todayTasks.length}</p>
-              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Hôm nay</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-center">
-              <p class="text-xl font-bold ${overdueCount > 0 ? 'text-red-600 dark:text-red-400' : ''}">${overdueCount}</p>
-              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Quá hạn</p>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-center">
-              <p class="text-xl font-bold">${highPending}</p>
-              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Ưu tiên cao</p>
-            </div>
-          </div>
-
-          <!-- Việc cần xử lý tiếp theo -->
-          <div>
-            <div class="flex items-center justify-between mb-2.5 px-1">
-              <h3 class="text-sm font-bold">Việc ưu tiên & sắp tới</h3>
-              <button onclick="switchTab('tasks')" class="text-xs font-semibold text-umber/65 dark:text-crema/65 hover:text-umber dark:hover:text-crema">Xem tất cả</button>
-            </div>
-            <div class="space-y-2.5">
-              ${upcoming.length === 0
-                ? `<div class="p-6 text-center rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-sm text-umber/60 dark:text-crema/60">Tuyệt vời! Bạn đã hoàn thành mọi việc.</div>`
-                : upcoming.map(t => renderTaskCard(t)).join('')
-              }
-            </div>
+          <!-- Việc cần xử lý tiếp theo / Kết quả tìm kiếm -->
+          <div id="dashboard-results">
+            ${renderDashboardResultsHtml(searchResults, q)}
           </div>
         </div>
       `;
     }
 
-    // 2. Màn hình Timeline cho ngày
+    function renderDashboardResultsHtml(searchResults, q) {
+      return `
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <h3 class="text-sm font-bold">${q ? `Kết quả tìm kiếm (${searchResults.length})` : 'Việc ưu tiên tiếp theo'}</h3>
+          ${q
+            ? `<button onclick="clearDashboardSearch()" class="text-xs font-semibold text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema">Xóa tìm</button>`
+            : `<button onclick="switchTab('tasks')" class="text-xs font-semibold text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema">Xem tất cả</button>`
+          }
+        </div>
+        <div class="space-y-2.5">
+          ${searchResults.length === 0
+            ? `<div class="p-6 text-center rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-sm text-umber/60 dark:text-crema/60">${q ? 'Không tìm thấy công việc phù hợp.' : 'Tuyệt vời! Bạn đã hoàn thành hết công việc.'}</div>`
+            : searchResults.map(t => renderTaskCard(t)).join('')
+          }
+        </div>
+      `;
+    }
+
+    function handleDashboardSearch(val) {
+      searchQuery = val;
+      const resultsEl = document.getElementById('dashboard-results');
+      if (!resultsEl) return;
+      const q = searchQuery.trim().toLowerCase();
+      const upcoming = tasks
+        .filter(t => !t.completed)
+        .sort((a, b) => {
+          if (priorityWeight[b.priority] !== priorityWeight[a.priority]) {
+            return priorityWeight[b.priority] - priorityWeight[a.priority];
+          }
+          return `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`);
+        })
+        .slice(0, 5);
+      const searchResults = q
+        ? tasks.filter(t => {
+            const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
+            return hay.includes(q);
+          })
+        : upcoming;
+      resultsEl.innerHTML = renderDashboardResultsHtml(searchResults, q);
+    }
+
+    function clearDashboardSearch() {
+      searchQuery = '';
+      const input = document.getElementById('dashboard-search-input');
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      handleDashboardSearch('');
+    }
+
+    // 2. Màn hình Timeline cho ngày (Hôm nay / Ngày mai)
+    function setTimelineDay(day) {
+      timelineDay = day;
+      const titleEl = document.getElementById('header-title');
+      if (currentTab === 'timeline' && titleEl) {
+        titleEl.textContent = day === 'tomorrow' ? 'Timeline ngày mai' : 'Timeline hôm nay';
+      }
+      render();
+    }
+
     function renderTimeline() {
-      const today = getTodayStr();
-      const todayTasks = tasks
-        .filter(t => t.date === today)
+      const targetDate = timelineDay === 'tomorrow' ? getTomorrowStr() : getTodayStr();
+      const targetTasks = tasks
+        .filter(t => t.date === targetDate)
         .sort((a, b) => a.time.localeCompare(b.time));
 
-      if (todayTasks.length === 0) {
+      const switcher = `
+        <div class="flex items-center gap-2 mb-4">
+          <button onclick="setTimelineDay('today')" class="flex-1 py-2 rounded-2xl text-xs font-semibold transition ${timelineDay === 'today' ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-accentPill text-umber/70 dark:bg-crema/10 dark:text-crema/70'}">Hôm nay</button>
+          <button onclick="setTimelineDay('tomorrow')" class="flex-1 py-2 rounded-2xl text-xs font-semibold transition ${timelineDay === 'tomorrow' ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-accentPill text-umber/70 dark:bg-crema/10 dark:text-crema/70'}">Ngày mai</button>
+        </div>
+      `;
+
+      if (targetTasks.length === 0) {
         return `
-          <div class="p-8 text-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 animate-fade-in">
-            <p class="text-sm text-umber/60 dark:text-crema/60">Chưa có công việc nào được lên lịch hôm nay.</p>
+          <div class="animate-fade-in">
+            ${switcher}
+            <div class="p-8 text-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15">
+              <p class="text-sm text-umber/60 dark:text-crema/60">Chưa có công việc nào được lên lịch ${timelineDay === 'tomorrow' ? 'ngày mai' : 'hôm nay'}.</p>
+            </div>
           </div>
         `;
       }
 
       return `
-        <div class="relative pl-14 space-y-4 animate-fade-in">
-          <div class="absolute left-[42px] top-2 bottom-2 w-px bg-umber/20 dark:bg-crema/20"></div>
-          ${todayTasks.map(t => `
-            <div class="relative">
-              <span class="absolute -left-14 top-3.5 text-xs font-semibold text-umber/65 dark:text-crema/65 w-9 text-right">${t.time}</span>
-              <span class="absolute -left-[18px] top-4 w-2.5 h-2.5 rounded-full border-2 border-crema dark:border-[#070C24] ${t.completed ? 'bg-umber/30 dark:bg-crema/30' : (t.priority === 'high' ? 'bg-accentYellow' : 'bg-umber dark:bg-crema')}"></span>
-              ${renderTaskCard(t)}
-            </div>
-          `).join('')}
+        <div class="animate-fade-in">
+          ${switcher}
+          <div class="relative pl-14 space-y-4">
+            <div class="absolute left-[42px] top-2 bottom-2 w-px bg-umber/20 dark:bg-crema/20"></div>
+            ${targetTasks.map(t => `
+              <div class="relative">
+                <span class="absolute -left-14 top-3.5 text-xs font-semibold text-umber/65 dark:text-crema/65 w-9 text-right">${t.time}</span>
+                <span class="absolute -left-[18px] top-4 w-2.5 h-2.5 rounded-full border-2 border-crema dark:border-[#070C24] ${t.completed ? 'bg-umber/30 dark:bg-crema/30' : (t.priority === 'high' ? 'bg-accentYellow' : 'bg-umber dark:bg-crema')}"></span>
+                ${renderTaskCard(t)}
+              </div>
+            `).join('')}
+          </div>
         </div>
       `;
     }
@@ -828,12 +948,16 @@
     // 3. Màn hình Danh sách công việc + Tìm kiếm + Bộ lọc
     function renderTasksView() {
       const q = searchQuery.trim().toLowerCase();
+      const today = getTodayStr();
+      const tomorrow = getTomorrowStr();
       const filtered = tasks
         .filter(t => {
           if (filters.status === 'active' && t.completed) return false;
           if (filters.status === 'done' && !t.completed) return false;
           if (filters.priority !== 'all' && t.priority !== filters.priority) return false;
           if (filters.category !== 'all' && t.category !== filters.category) return false;
+          if (filters.day === 'today' && t.date !== today) return false;
+          if (filters.day === 'tomorrow' && t.date !== tomorrow) return false;
           if (q) {
             const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
             if (!hay.includes(q)) return false;
@@ -852,15 +976,20 @@
         <button onclick="setFilter('status','${val}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${filters.status === val ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-accentPill text-umber/75 dark:bg-crema/10 dark:text-crema/75'}">${label}</button>
       `;
 
+      const dayBtn = (val, label) => `
+        <button onclick="setFilter('day','${val}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${filters.day === val ? 'bg-accentYellow text-umber' : 'bg-accentPill text-umber/75 dark:bg-crema/10 dark:text-crema/75'}">${label}</button>
+      `;
+
       const priBtn = (val, label) => `
         <button onclick="setFilter('priority','${val}')" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition ${filters.priority === val ? 'border-umber bg-umber/10 dark:border-crema dark:bg-crema/15 text-umber dark:text-crema' : 'border-umber/15 dark:border-crema/15 text-umber/60 dark:text-crema/60'}">${label}</button>
       `;
 
       return `
         <div class="space-y-4 animate-fade-in">
-          <!-- Tìm kiếm nhanh -->
-          <div class="flex items-center gap-2">
-            <input type="search" value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; render();" placeholder="Tìm tên, ghi chú, link..." class="flex-1 px-3.5 py-2 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none placeholder:text-umber/40 dark:placeholder:text-crema/40" />
+          <!-- Thanh chuyển đổi nhanh giữa Công việc / Kanban -->
+          <div class="p-1 rounded-2xl bg-accentPill dark:bg-crema/10 grid grid-cols-2 gap-1">
+            <button onclick="switchTab('tasks')" class="py-2 rounded-xl text-xs font-semibold bg-umber text-crema dark:bg-crema dark:text-umber transition">Công việc</button>
+            <button onclick="switchTab('tiktok')" class="py-2 rounded-xl text-xs font-semibold text-umber/70 dark:text-crema/70 transition">Kanban TikTok</button>
           </div>
 
           <!-- Bộ lọc cuộn ngang -->
@@ -869,6 +998,8 @@
               ${statusBtn('all', 'Tất cả')}
               ${statusBtn('active', 'Chưa xong')}
               ${statusBtn('done', 'Đã xong')}
+              ${dayBtn('today', 'Hôm nay')}
+              ${dayBtn('tomorrow', 'Ngày mai')}
             </div>
             <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
               ${priBtn('all', 'Mọi ưu tiên')}
@@ -881,6 +1012,7 @@
                 <option value="Cá nhân" ${filters.category === 'Cá nhân' ? 'selected' : ''}>Cá nhân</option>
                 <option value="Học tập" ${filters.category === 'Học tập' ? 'selected' : ''}>Học tập</option>
                 <option value="Sức khỏe" ${filters.category === 'Sức khỏe' ? 'selected' : ''}>Sức khỏe</option>
+                <option value="TikTok" ${filters.category === 'TikTok' ? 'selected' : ''}>TikTok</option>
               </select>
             </div>
           </div>
@@ -891,6 +1023,83 @@
               ? `<div class="p-8 text-center rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-sm text-umber/60 dark:text-crema/60">Không có công việc phù hợp bộ lọc.</div>`
               : filtered.map(t => renderTaskCard(t)).join('')
             }
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. Màn hình Kanban cho TikTok (mở từ tab Công việc, không thêm tab dưới)
+    const TIKTOK_COLUMNS = [
+      { key: 'idea', title: '💡 Ý tưởng' },
+      { key: 'script', title: '✍️ Kịch bản' },
+      { key: 'filming', title: '🎬 Đang quay' },
+      { key: 'editing', title: '✂️ Đang edit' },
+      { key: 'scheduled', title: '📅 Chờ đăng' },
+      { key: 'posted', title: '🚀 Đã đăng' }
+    ];
+
+    function moveTikTokStatus(id, dir) {
+      const task = tasks.find(t => t.id === id);
+      if (!task) return;
+      const idx = TIKTOK_COLUMNS.findIndex(c => c.key === (task.tiktokStatus || 'idea'));
+      const nextIdx = idx + dir;
+      if (nextIdx < 0 || nextIdx >= TIKTOK_COLUMNS.length) return;
+      task.tiktokStatus = TIKTOK_COLUMNS[nextIdx].key;
+      if (task.tiktokStatus === 'posted') task.completed = true;
+      else task.completed = false;
+      persist();
+      render();
+      showToast(`Đã chuyển sang ${TIKTOK_COLUMNS[nextIdx].title}`);
+    }
+
+    function openNewTikTok(status = 'idea') {
+      openModal();
+      document.getElementById('task-category').value = 'TikTok';
+      document.getElementById('task-tiktok-status').value = status;
+      toggleTikTokField();
+    }
+
+    function renderTikTokKanban() {
+      const tiktokTasks = tasks.filter(t => t.category === 'TikTok');
+      return `
+        <div class="space-y-3 animate-fade-in">
+          <!-- Thanh chuyển đổi nhanh giữa Công việc / Kanban -->
+          <div class="p-1 rounded-2xl bg-accentPill dark:bg-crema/10 grid grid-cols-2 gap-1">
+            <button onclick="switchTab('tasks')" class="py-2 rounded-xl text-xs font-semibold text-umber/70 dark:text-crema/70 transition">Công việc</button>
+            <button onclick="switchTab('tiktok')" class="py-2 rounded-xl text-xs font-semibold bg-umber text-crema dark:bg-crema dark:text-umber transition">Kanban TikTok</button>
+          </div>
+
+          <div class="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 snap-x snap-mandatory">
+            ${TIKTOK_COLUMNS.map((col, colIdx) => {
+              const items = tiktokTasks.filter(t => (t.tiktokStatus || 'idea') === col.key);
+              return `
+                <div class="w-[92%] shrink-0 snap-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 p-4 flex flex-col gap-3 min-h-[420px]">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="text-sm font-bold">${col.title}</span>
+                    <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accentPill dark:bg-crema/15 text-umber dark:text-crema">${items.length}</span>
+                  </div>
+
+                  <div class="space-y-2.5 flex-1">
+                    ${items.length === 0
+                      ? `<div class="p-6 text-center rounded-2xl border border-dashed border-umber/15 dark:border-crema/15 text-xs text-umber/45 dark:text-crema/45">Chưa có content</div>`
+                      : items.map(t => `
+                        <div onclick="openModal('${t.id}')" class="p-4 rounded-2xl bg-crema dark:bg-[#192452] border border-umber/10 dark:border-crema/10 space-y-2.5 active:scale-[0.99] transition cursor-pointer">
+                          <p class="text-[15px] font-semibold leading-snug ${t.completed ? 'line-through opacity-50' : ''}">${escapeHtml(t.title)}</p>
+                          ${t.notes ? `<p class="text-xs text-umber/65 dark:text-crema/65 line-clamp-2">${escapeHtml(t.notes)}</p>` : ''}
+                          <div class="flex items-center justify-between gap-2 pt-1">
+                            <span class="text-xs text-umber/55 dark:text-crema/55">${t.date.slice(5).split('-').reverse().join('/')} · ${t.time}</span>
+                          </div>
+                        </div>
+                      `).join('')
+                    }
+                  </div>
+
+                  <button onclick="openNewTikTok('${col.key}')" class="w-full py-2.5 rounded-2xl border border-dashed border-umber/20 dark:border-crema/20 text-xs font-semibold text-umber/65 dark:text-crema/65 hover:bg-umber/5 dark:hover:bg-crema/5 transition">
+                    + Thêm vào cột này
+                  </button>
+                </div>
+              `;
+            }).join('')}
           </div>
         </div>
       `;
@@ -915,6 +1124,7 @@
               ${t.link ? `<a href="${escapeHtml(t.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block text-[11px] text-blue-600 dark:text-blue-300 underline mt-1 truncate max-w-full">${escapeHtml(t.link)}</a>` : ''}
               <div class="flex flex-wrap items-center gap-2 mt-2">
                 ${getPriorityBadge(t.priority)}
+                ${t.category === 'TikTok' && t.tiktokStatus ? getTikTokStatusBadge(t.tiktokStatus) : ''}
                 <span class="text-[11px] text-umber/55 dark:text-crema/55">• ${t.category}</span>
                 ${repeatText ? `<span class="text-[11px] text-umber/55 dark:text-crema/55">• ↻ ${repeatText}</span>` : ''}
                 ${subTotal > 0 ? `<span class="text-[11px] font-medium text-umber/65 dark:text-crema/65 ml-auto">${subDone}/${subTotal} bước</span>` : ''}
@@ -971,6 +1181,7 @@
         document.getElementById('task-title').value = task.title;
         document.getElementById('task-priority').value = task.priority;
         document.getElementById('task-category').value = task.category;
+        document.getElementById('task-tiktok-status').value = task.tiktokStatus || 'idea';
         document.getElementById('task-date').value = task.date;
         document.getElementById('task-time').value = task.time;
         document.getElementById('task-repeat').value = task.repeat || 'none';
@@ -987,10 +1198,12 @@
         now.setHours(now.getHours() + 1, 0, 0, 0);
         document.getElementById('task-time').value = now.toTimeString().slice(0, 5);
         document.getElementById('task-repeat').value = 'none';
+        document.getElementById('task-tiktok-status').value = 'idea';
         draftSubtasks = [];
         deleteBtn.classList.add('hidden');
       }
 
+      toggleTikTokField();
       renderDraftSubtasks();
       modal.classList.remove('hidden');
     }
@@ -1026,6 +1239,9 @@
         title: document.getElementById('task-title').value.trim(),
         priority: document.getElementById('task-priority').value,
         category: document.getElementById('task-category').value,
+        tiktokStatus: document.getElementById('task-category').value === 'TikTok'
+          ? document.getElementById('task-tiktok-status').value
+          : '',
         date: document.getElementById('task-date').value,
         time: document.getElementById('task-time').value,
         repeat: document.getElementById('task-repeat').value,
