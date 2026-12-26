@@ -14,30 +14,38 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', 'sans-serif'],
+            sans: ['"Comfortaa"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['"Comfortaa"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
           colors: {
+            umber: '#231F1E',
+            crema: '#FAF3E6',
+            paper: '#F4EBDC',
             ios: {
-              bg: '#F2F2F7',
-              card: '#FFFFFF',
-              darkBg: '#000000',
-              darkCard: '#1C1C1E',
-              darkSecondary: '#2C2C2E',
-              border: '#E5E5EA',
-              darkBorder: '#38383A'
+              bg: '#FAF3E6',
+              card: '#FFFDF9',
+              darkBg: '#191615',
+              darkCard: '#262120',
+              darkSecondary: '#332C2A',
+              border: '#E6D9C6',
+              darkBorder: '#3D3533'
             }
           }
         }
       }
     }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
   <style>
     /* Tối ưu trải nghiệm chạm và cuộn trên iOS */
     * { -webkit-tap-highlight-color: transparent; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      font-family: "Comfortaa", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
       overscroll-behavior-y: none;
+    }
+    h1, h2, h3, h4, #header-title, #modal-title {
+      font-family: "Comfortaa", -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.01em;
     }
     .safe-top { padding-top: env(safe-area-inset-top, 16px); }
     .safe-bottom { padding-bottom: max(20px, env(safe-area-inset-bottom, 20px)); }
@@ -63,34 +71,34 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 1.5px solid #A1A1AA;
+      border: 1.8px solid #231F1E;
       display: grid;
       place-content: center;
       transition: all 0.2s ease;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .dark .custom-check { border-color: #71717A; }
+    .dark .custom-check { border-color: #EFE5D5; }
     .custom-check::before {
       content: "";
       width: 10px;
       height: 6px;
-      border-left: 2px solid #FFFFFF;
-      border-bottom: 2px solid #FFFFFF;
+      border-left: 2.2px solid #FAF3E6;
+      border-bottom: 2.2px solid #FAF3E6;
       transform: rotate(-45deg) scale(0);
       margin-top: -2px;
       transition: transform 0.15s ease-in-out;
     }
     .dark .custom-check::before {
-      border-color: #000000;
+      border-color: #191615;
     }
     .custom-check:checked {
-      background-color: #000000;
-      border-color: #000000;
+      background-color: #231F1E;
+      border-color: #231F1E;
     }
     .dark .custom-check:checked {
-      background-color: #FFFFFF;
-      border-color: #FFFFFF;
+      background-color: #FAF3E6;
+      border-color: #FAF3E6;
     }
     .custom-check:checked::before { transform: rotate(-45deg) scale(1); }
 
@@ -112,21 +120,21 @@
     }
   </style>
 </head>
-<body class="bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 min-h-screen flex justify-center selection:bg-zinc-900 selection:text-white">
+<body class="bg-crema dark:bg-[#191615] text-umber dark:text-crema min-h-screen flex justify-center selection:bg-umber selection:text-crema">
 
   <!-- Khung mô phỏng màn hình iPhone trên Desktop, full width trên Mobile -->
-  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-zinc-50 dark:bg-black sm:border-x sm:border-zinc-200 dark:sm:border-zinc-800">
+  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-crema dark:bg-[#191615] sm:border-x sm:border-umber/15 dark:sm:border-crema/15">
 
     <!-- Header cố định -->
-    <header class="sticky top-0 z-30 bg-zinc-50/85 dark:bg-black/85 backdrop-blur-xl border-b border-zinc-200/70 dark:border-zinc-800/70 safe-top">
+    <header class="sticky top-0 z-30 bg-crema/90 dark:bg-[#191615]/90 backdrop-blur-xl border-b border-umber/15 dark:border-crema/15 safe-top">
       <div class="px-5 py-3.5 flex items-center justify-between">
         <div>
-          <p id="current-date" class="text-[11px] font-semibold uppercase tracking-widest text-zinc-500 dark:text-zinc-400"></p>
-          <h1 id="header-title" class="text-2xl font-bold tracking-tight mt-0.5">Hello, Trần Hiền 🫶🏻</h1>
+          <p id="current-date" class="text-[11px] font-semibold uppercase tracking-widest text-umber/65 dark:text-crema/65"></p>
+          <h1 id="header-title" class="text-[28px] leading-tight font-bold tracking-tight mt-0.5">Hello, Ms Hien 🫶🏻</h1>
         </div>
         <div class="flex items-center gap-2">
           <!-- Nút chuyển Dark/Light Mode -->
-          <button onclick="toggleTheme()" aria-label="Đổi giao diện" class="w-9 h-9 rounded-full flex items-center justify-center bg-zinc-200/60 dark:bg-zinc-800/80 text-zinc-800 dark:text-zinc-200 active:scale-95 transition">
+          <button onclick="toggleTheme()" aria-label="Đổi giao diện" class="w-9 h-9 rounded-full flex items-center justify-center bg-umber/10 dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">
             <svg id="theme-icon-sun" class="w-4.5 h-4.5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
             <svg id="theme-icon-moon" class="w-4.5 h-4.5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
           </button>
@@ -140,31 +148,31 @@
     </main>
 
     <!-- Nút Quick Add (+) nổi -->
-    <button onclick="openModal()" aria-label="Thêm công việc mới" class="fixed bottom-28 right-5 sm:right-[calc(50%-204px)] z-40 w-14 h-14 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black shadow-xl shadow-black/20 dark:shadow-white/10 flex items-center justify-center active:scale-90 transition">
+    <button onclick="openModal()" aria-label="Thêm công việc mới" class="fixed bottom-28 right-5 sm:right-[calc(50%-204px)] z-40 w-14 h-14 rounded-full bg-umber dark:bg-crema text-crema dark:text-umber shadow-xl shadow-umber/25 dark:shadow-black/30 flex items-center justify-center active:scale-90 transition">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
       </svg>
     </button>
 
     <!-- Thanh điều hướng dưới cùng (Bottom Tab Bar chuẩn iOS) -->
-    <nav class="fixed bottom-0 w-full max-w-md z-30 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-xl border-t border-zinc-200/80 dark:border-zinc-800/80 pb-[max(22px,env(safe-area-inset-bottom))]">
+    <nav class="fixed bottom-0 w-full max-w-md z-30 bg-paper/95 dark:bg-[#231F1E]/95 backdrop-blur-xl border-t border-umber/15 dark:border-crema/15 pb-[max(22px,env(safe-area-inset-bottom))]">
       <div class="grid grid-cols-4 h-16 px-2 pt-1">
-        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn flex flex-col items-center justify-center gap-1 text-zinc-900 dark:text-white transition">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn flex flex-col items-center justify-center gap-1 text-umber dark:text-crema transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
           <span class="text-[10px] font-semibold">Tổng quan</span>
         </button>
 
-        <button onclick="switchTab('timeline')" data-tab="timeline" class="tab-btn flex flex-col items-center justify-center gap-1 text-zinc-400 dark:text-zinc-500 transition">
+        <button onclick="switchTab('timeline')" data-tab="timeline" class="tab-btn flex flex-col items-center justify-center gap-1 text-umber/45 dark:text-crema/45 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span class="text-[10px] font-semibold">Timeline</span>
         </button>
 
-        <button onclick="switchTab('calendar')" data-tab="calendar" class="tab-btn flex flex-col items-center justify-center gap-1 text-zinc-400 dark:text-zinc-500 transition">
+        <button onclick="switchTab('calendar')" data-tab="calendar" class="tab-btn flex flex-col items-center justify-center gap-1 text-umber/45 dark:text-crema/45 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
           <span class="text-[10px] font-semibold">Lịch</span>
         </button>
 
-        <button onclick="switchTab('tasks')" data-tab="tasks" class="tab-btn flex flex-col items-center justify-center gap-1 text-zinc-400 dark:text-zinc-500 transition">
+        <button onclick="switchTab('tasks')" data-tab="tasks" class="tab-btn flex flex-col items-center justify-center gap-1 text-umber/45 dark:text-crema/45 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span class="text-[10px] font-semibold">Công việc</span>
         </button>
@@ -173,33 +181,33 @@
 
     <!-- Modal Thêm / Chỉnh sửa Công việc -->
     <div id="task-modal" class="fixed inset-0 z-50 hidden">
-      <div onclick="closeModal()" class="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
-      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-zinc-900 rounded-t-3xl p-5 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto no-scrollbar safe-bottom">
-        <div class="w-10 h-1 bg-zinc-300 dark:bg-zinc-700 rounded-full mx-auto mb-4"></div>
+      <div onclick="closeModal()" class="absolute inset-0 bg-umber/45 backdrop-blur-[2px]"></div>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-[#FFFDF9] dark:bg-[#262120] rounded-t-3xl p-5 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto no-scrollbar safe-bottom border-t border-umber/15 dark:border-crema/15">
+        <div class="w-10 h-1 bg-umber/25 dark:bg-crema/25 rounded-full mx-auto mb-4"></div>
         <div class="flex items-center justify-between mb-4">
           <h2 id="modal-title" class="text-lg font-bold">Việc mới</h2>
-          <button onclick="closeModal()" class="text-sm font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-white px-2 py-1">Hủy</button>
+          <button onclick="closeModal()" class="text-sm font-medium text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema px-2 py-1">Hủy</button>
         </div>
 
         <form id="task-form" onsubmit="saveTask(event)" class="space-y-4">
           <input type="hidden" id="task-id" />
 
           <div>
-            <input type="text" id="task-title" required placeholder="Tên công việc..." class="w-full px-4 py-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white placeholder:text-zinc-400" />
+            <input type="text" id="task-title" required placeholder="Tên công việc..." class="w-full px-4 py-3 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber dark:focus:ring-crema placeholder:text-umber/40 dark:placeholder:text-crema/40" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div class="min-w-0">
-              <label class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5 ml-1">Mức độ ưu tiên</label>
-              <select id="task-priority" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-sm font-medium focus:outline-none">
+              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Mức độ ưu tiên</label>
+              <select id="task-priority" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
                 <option value="high">Cao (Gấp)</option>
                 <option value="medium" selected>Trung bình</option>
                 <option value="low">Thấp</option>
               </select>
             </div>
             <div class="min-w-0">
-              <label class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5 ml-1">Danh mục</label>
-              <select id="task-category" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-sm font-medium focus:outline-none">
+              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Danh mục</label>
+              <select id="task-category" class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none">
                 <option value="Công việc">Công việc</option>
                 <option value="Cá nhân">Cá nhân</option>
                 <option value="Học tập">Học tập</option>
@@ -210,30 +218,30 @@
 
           <div class="grid grid-cols-2 gap-3">
             <div class="min-w-0">
-              <label class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5 ml-1">Ngày hết hạn</label>
-              <input type="date" id="task-date" required class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-sm font-medium focus:outline-none appearance-none" />
+              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Ngày hết hạn</label>
+              <input type="date" id="task-date" required class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none appearance-none" />
             </div>
             <div class="min-w-0">
-              <label class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5 ml-1">Giờ (Timeline)</label>
-              <input type="time" id="task-time" required class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-sm font-medium focus:outline-none appearance-none" />
+              <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Giờ (Timeline)</label>
+              <input type="time" id="task-time" required class="w-full min-w-0 h-[44px] px-3 py-2.5 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none appearance-none" />
             </div>
           </div>
 
           <!-- Subtasks (Checklist) -->
           <div>
-            <label class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5 ml-1">Việc nhỏ (Subtasks)</label>
+            <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Việc nhỏ (Subtasks)</label>
             <div id="subtask-draft-list" class="space-y-2 mb-2"></div>
             <div class="flex gap-2">
-              <input type="text" id="new-subtask-input" placeholder="Thêm bước nhỏ..." class="flex-1 px-3 py-2 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-sm focus:outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftSubtask();}" />
-              <button type="button" onclick="addDraftSubtask()" class="px-3.5 py-2 rounded-xl bg-zinc-200 dark:bg-zinc-700 text-sm font-semibold active:scale-95 transition">Thêm</button>
+              <input type="text" id="new-subtask-input" placeholder="Thêm bước nhỏ..." class="flex-1 px-3 py-2 rounded-xl bg-umber/5 dark:bg-crema/10 text-sm focus:outline-none placeholder:text-umber/40 dark:placeholder:text-crema/40" onkeydown="if(event.key==='Enter'){event.preventDefault();addDraftSubtask();}" />
+              <button type="button" onclick="addDraftSubtask()" class="px-3.5 py-2 rounded-xl bg-umber/15 dark:bg-crema/15 text-sm font-semibold active:scale-95 transition">Thêm</button>
             </div>
           </div>
 
           <div class="pt-2 flex gap-2">
-            <button type="button" id="delete-task-btn" onclick="deleteCurrentTask()" class="hidden px-4 py-3 rounded-2xl bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 text-sm font-semibold active:scale-95 transition">
+            <button type="button" id="delete-task-btn" onclick="deleteCurrentTask()" class="hidden px-4 py-3 rounded-2xl bg-red-500/10 text-red-600 dark:text-red-300 text-sm font-semibold active:scale-95 transition">
               Xóa
             </button>
-            <button type="submit" class="flex-1 py-3 rounded-2xl bg-zinc-900 dark:bg-white text-white dark:text-black text-sm font-semibold active:scale-[0.98] transition">
+            <button type="submit" class="flex-1 py-3 rounded-2xl bg-umber dark:bg-crema text-crema dark:text-umber text-sm font-semibold active:scale-[0.98] transition">
               Lưu công việc
             </button>
           </div>
@@ -242,7 +250,7 @@
     </div>
 
     <!-- Thông báo Toast (thay thế alert) -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-umber dark:bg-crema text-crema dark:text-umber text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
 
   </div>
 
@@ -369,7 +377,7 @@
     // HÀM TIỆN ÍCH DEADLINE & ƯU TIÊN
     // ==========================================
     const priorityWeight = { high: 3, medium: 2, low: 1 };
-    const priorityLabel = { high: 'Cao', medium: 'Trung Bình', low: 'Thấp' };
+    const priorityLabel = { high: 'Cao', medium: 'TB', low: 'Thấp' };
 
     function getDeadlineStatus(task) {
       if (task.completed) return { label: 'Đã xong', cls: 'text-zinc-400 dark:text-zinc-500' };
@@ -390,12 +398,12 @@
 
     function getPriorityBadge(priority) {
       if (priority === 'high') {
-        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-zinc-900 text-white dark:bg-white dark:text-black">Cao</span>`;
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-umber text-crema dark:bg-crema dark:text-umber">Cao</span>`;
       }
       if (priority === 'medium') {
-        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200">Trung Bình</span>`;
+        return `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium bg-umber/15 text-umber dark:bg-crema/15 dark:text-crema">TB</span>`;
       }
-      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400">Thấp</span>`;
+      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-medium border border-umber/25 dark:border-crema/25 text-umber/65 dark:text-crema/65">Thấp</span>`;
     }
 
     // ==========================================
@@ -405,7 +413,7 @@
       currentTab = tab;
       const titles = {
         dashboard: 'Tổng quan',
-        timeline: 'Timeline hôm nay',
+        timeline: 'Timeline',
         calendar: 'Lịch công việc',
         tasks: 'Công việc'
       };
@@ -413,11 +421,11 @@
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         if (btn.dataset.tab === tab) {
-          btn.classList.remove('text-zinc-400', 'dark:text-zinc-500');
-          btn.classList.add('text-zinc-900', 'dark:text-white');
+          btn.classList.remove('text-umber/45', 'dark:text-crema/45');
+          btn.classList.add('text-umber', 'dark:text-crema');
         } else {
-          btn.classList.add('text-zinc-400', 'dark:text-zinc-500');
-          btn.classList.remove('text-zinc-900', 'dark:text-white');
+          btn.classList.add('text-umber/45', 'dark:text-crema/45');
+          btn.classList.remove('text-umber', 'dark:text-crema');
         }
       });
 
@@ -444,10 +452,10 @@
     function renderDashboard() {
       const today = getTodayStr();
       const todayTasks = tasks.filter(t => t.date === today);
-      const completedToday = todayTasks.filter(t => t.completed).length;
+      const completedAll = tasks.filter(t => t.completed).length;
 
-      // Tính % tiến độ chính xác (có cộng dồn tiến độ của subtasks)
-      const totalProgress = todayTasks.reduce((sum, t) => {
+      // Tính % tiến độ chính xác trên tổng số công việc (có cộng dồn tiến độ của subtasks)
+      const totalProgress = tasks.reduce((sum, t) => {
         if (t.completed) return sum + 1;
         if (t.subtasks && t.subtasks.length > 0) {
           const doneSubs = t.subtasks.filter(s => s.done).length;
@@ -455,7 +463,7 @@
         }
         return sum;
       }, 0);
-      const pct = todayTasks.length ? Math.round((totalProgress / todayTasks.length) * 100) : 0;
+      const pct = tasks.length ? Math.round((totalProgress / tasks.length) * 100) : 0;
 
       const overdueCount = tasks.filter(t => !t.completed && new Date(`${t.date}T${t.time}:00`) < new Date()).length;
       const highPending = tasks.filter(t => !t.completed && t.priority === 'high').length;
@@ -473,32 +481,32 @@
       return `
         <div class="space-y-4 animate-fade-in">
           <!-- Thẻ tiến độ hôm nay -->
-          <div class="p-5 rounded-3xl bg-zinc-900 dark:bg-white text-white dark:text-black shadow-lg">
+          <div class="p-5 rounded-3xl bg-umber dark:bg-crema text-crema dark:text-umber shadow-lg shadow-umber/15">
             <div class="flex items-center justify-between mb-3">
               <div>
-                <p class="text-[11px] uppercase tracking-widest opacity-70 font-semibold">Tiến độ hôm nay</p>
-                <h2 class="text-2xl font-bold mt-1">${completedToday}/${todayTasks.length} công việc</h2>
+                <p class="text-[11px] uppercase tracking-widest opacity-75 font-semibold">Tiến độ công việc</p>
+                <h2 class="text-2xl font-bold mt-1">${completedAll}/${tasks.length} công việc</h2>
               </div>
               <div class="text-3xl font-bold tracking-tight">${pct}%</div>
             </div>
-            <div class="w-full h-2 rounded-full bg-white/20 dark:bg-black/15 overflow-hidden">
-              <div class="h-full rounded-full bg-white dark:bg-black transition-all duration-500" style="width: ${pct}%"></div>
+            <div class="w-full h-2 rounded-full bg-crema/20 dark:bg-umber/15 overflow-hidden">
+              <div class="h-full rounded-full bg-crema dark:bg-umber transition-all duration-500" style="width: ${pct}%"></div>
             </div>
           </div>
 
           <!-- Chỉ số nhanh -->
           <div class="grid grid-cols-3 gap-2.5">
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-center">
+            <div class="p-3.5 rounded-2xl bg-[#FFFDF9] dark:bg-[#262120] border border-umber/15 dark:border-crema/15 text-center">
               <p class="text-xl font-bold">${todayTasks.length}</p>
-              <p class="text-[11px] text-zinc-500 mt-0.5 font-medium">Hôm nay</p>
+              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Hôm nay</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-center">
+            <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-center">
               <p class="text-xl font-bold ${overdueCount > 0 ? 'text-red-500' : ''}">${overdueCount}</p>
-              <p class="text-[11px] text-zinc-500 mt-0.5 font-medium">Quá hạn</p>
+              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Quá hạn</p>
             </div>
-            <div class="p-3.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-center">
+            <div class="p-3.5 rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-center">
               <p class="text-xl font-bold">${highPending}</p>
-              <p class="text-[11px] text-zinc-500 mt-0.5 font-medium">Ưu tiên cao</p>
+              <p class="text-[11px] text-umber/60 dark:text-crema/60 mt-0.5 font-medium">Ưu tiên cao</p>
             </div>
           </div>
 
@@ -506,11 +514,11 @@
           <div>
             <div class="flex items-center justify-between mb-2.5 px-1">
               <h3 class="text-sm font-bold">Việc ưu tiên & sắp tới</h3>
-              <button onclick="switchTab('tasks')" class="text-xs font-semibold text-zinc-500 hover:text-zinc-900 dark:hover:text-white">Xem tất cả</button>
+              <button onclick="switchTab('tasks')" class="text-xs font-semibold text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema">Xem tất cả</button>
             </div>
             <div class="space-y-2.5">
               ${upcoming.length === 0
-                ? `<div class="p-6 text-center rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-sm text-zinc-500">Tuyệt vời! Bạn đã hoàn thành mọi việc.</div>`
+                ? `<div class="p-6 text-center rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-sm text-umber/60 dark:text-crema/60">Tuyệt vời! Bạn đã hoàn thành mọi việc.</div>`
                 : upcoming.map(t => renderTaskCard(t)).join('')
               }
             </div>
@@ -528,19 +536,19 @@
 
       if (todayTasks.length === 0) {
         return `
-          <div class="p-8 text-center rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 animate-fade-in">
-            <p class="text-sm text-zinc-500">Chưa có công việc nào được lên lịch hôm nay.</p>
+          <div class="p-8 text-center rounded-3xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 animate-fade-in">
+            <p class="text-sm text-umber/60 dark:text-crema/60">Chưa có công việc nào được lên lịch hôm nay.</p>
           </div>
         `;
       }
 
       return `
         <div class="relative pl-14 space-y-4 animate-fade-in">
-          <div class="absolute left-[42px] top-2 bottom-2 w-px bg-zinc-200 dark:bg-zinc-800"></div>
+          <div class="absolute left-[42px] top-2 bottom-2 w-px bg-umber/15 dark:bg-crema/15"></div>
           ${todayTasks.map(t => `
             <div class="relative">
-              <span class="absolute -left-14 top-3.5 text-xs font-semibold text-zinc-500 w-9 text-right">${t.time}</span>
-              <span class="absolute -left-[18px] top-4 w-2.5 h-2.5 rounded-full border-2 border-zinc-50 dark:border-black ${t.completed ? 'bg-zinc-300 dark:bg-zinc-700' : (t.priority === 'high' ? 'bg-zinc-900 dark:bg-white' : 'bg-zinc-500')}"></span>
+              <span class="absolute -left-14 top-3.5 text-xs font-semibold text-umber/60 dark:text-crema/60 w-9 text-right">${t.time}</span>
+              <span class="absolute -left-[18px] top-4 w-2.5 h-2.5 rounded-full border-2 border-crema dark:border-umber ${t.completed ? 'bg-umber/25 dark:bg-crema/25' : (t.priority === 'high' ? 'bg-umber dark:bg-crema' : 'bg-umber/55 dark:bg-crema/55')}"></span>
               ${renderTaskCard(t)}
             </div>
           `).join('')}
@@ -590,13 +598,13 @@
         cells += `
           <button onclick="selectCalendarDate('${dateStr}')" class="h-10 rounded-xl flex flex-col items-center justify-center relative transition active:scale-95 ${
             isSelected
-              ? 'bg-zinc-900 text-white dark:bg-white dark:text-black font-bold'
+              ? 'bg-umber text-crema dark:bg-crema dark:text-umber font-bold'
               : isToday
-                ? 'bg-zinc-200/80 dark:bg-zinc-800 text-zinc-900 dark:text-white font-semibold'
-                : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/60'
+                ? 'bg-umber/15 dark:bg-crema/15 text-umber dark:text-crema font-semibold'
+                : 'text-umber/80 dark:text-crema/80 hover:bg-umber/10 dark:hover:bg-crema/10'
           }">
             <span class="text-xs leading-none">${d}</span>
-            ${hasTask ? `<span class="w-1 h-1 rounded-full mt-1 ${isSelected ? 'bg-white dark:bg-black' : 'bg-zinc-900 dark:bg-white'}"></span>` : `<span class="w-1 h-1 mt-1"></span>`}
+            ${hasTask ? `<span class="w-1 h-1 rounded-full mt-1 ${isSelected ? 'bg-crema dark:bg-umber' : 'bg-umber dark:bg-crema'}"></span>` : `<span class="w-1 h-1 mt-1"></span>`}
           </button>
         `;
       }
@@ -609,14 +617,14 @@
       return `
         <div class="space-y-4 animate-fade-in">
           <!-- Khung lịch tháng -->
-          <div class="p-4 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800">
+          <div class="p-4 rounded-3xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10">
             <div class="flex items-center justify-between mb-3 px-1">
-              <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 active:scale-95 transition">‹</button>
+              <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-umber/10 dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">‹</button>
               <h3 class="text-sm font-bold capitalize">${monthLabel}</h3>
-              <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 active:scale-95 transition">›</button>
+              <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-umber/10 dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">›</button>
             </div>
             <div class="grid grid-cols-7 gap-1 mb-1">
-              ${weekdays.map(w => `<div class="text-center text-[10px] font-semibold text-zinc-400 py-1">${w}</div>`).join('')}
+              ${weekdays.map(w => `<div class="text-center text-[10px] font-semibold text-umber/50 dark:text-crema/50 py-1">${w}</div>`).join('')}
             </div>
             <div class="grid grid-cols-7 gap-1">
               ${cells}
@@ -627,11 +635,11 @@
           <div>
             <div class="flex items-center justify-between mb-2.5 px-1">
               <h4 class="text-sm font-bold">Ngày ${sd}/${sm}/${sy}</h4>
-              <span class="text-xs text-zinc-500">${dayTasks.length} việc</span>
+              <span class="text-xs text-umber/60 dark:text-crema/60">${dayTasks.length} việc</span>
             </div>
             <div class="space-y-2.5">
               ${dayTasks.length === 0
-                ? `<div class="p-6 text-center rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-sm text-zinc-500">Không có công việc nào trong ngày này.</div>`
+                ? `<div class="p-6 text-center rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-sm text-umber/60 dark:text-crema/60">Không có công việc nào trong ngày này.</div>`
                 : dayTasks.map(t => renderTaskCard(t)).join('')
               }
             </div>
@@ -659,11 +667,11 @@
         });
 
       const statusBtn = (val, label) => `
-        <button onclick="setFilter('status','${val}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${filters.status === val ? 'bg-zinc-900 text-white dark:bg-white dark:text-black' : 'bg-zinc-200/70 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300'}">${label}</button>
+        <button onclick="setFilter('status','${val}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition ${filters.status === val ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-umber/10 text-umber/75 dark:bg-crema/10 dark:text-crema/75'}">${label}</button>
       `;
 
       const priBtn = (val, label) => `
-        <button onclick="setFilter('priority','${val}')" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition ${filters.priority === val ? 'border-zinc-900 bg-zinc-900/5 dark:border-white dark:bg-white/10 text-zinc-900 dark:text-white' : 'border-zinc-200 dark:border-zinc-800 text-zinc-500'}">${label}</button>
+        <button onclick="setFilter('priority','${val}')" class="px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition ${filters.priority === val ? 'border-umber bg-umber/10 dark:border-crema dark:bg-crema/15 text-umber dark:text-crema' : 'border-umber/15 dark:border-crema/15 text-umber/60 dark:text-crema/60'}">${label}</button>
       `;
 
       return `
@@ -680,7 +688,7 @@
               ${priBtn('high', 'Ưu tiên Cao')}
               ${priBtn('medium', 'Trung bình')}
               ${priBtn('low', 'Thấp')}
-              <select onchange="setFilter('category', this.value)" class="px-3 py-1.5 rounded-full text-xs font-medium bg-transparent border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 focus:outline-none">
+              <select onchange="setFilter('category', this.value)" class="px-3 py-1.5 rounded-full text-xs font-medium bg-transparent border border-umber/15 dark:border-crema/15 text-umber/75 dark:text-crema/75 focus:outline-none">
                 <option value="all" ${filters.category === 'all' ? 'selected' : ''}>Mọi danh mục</option>
                 <option value="Công việc" ${filters.category === 'Công việc' ? 'selected' : ''}>Công việc</option>
                 <option value="Cá nhân" ${filters.category === 'Cá nhân' ? 'selected' : ''}>Cá nhân</option>
@@ -693,7 +701,7 @@
           <!-- Danh sách -->
           <div class="space-y-2.5">
             ${filtered.length === 0
-              ? `<div class="p-8 text-center rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-sm text-zinc-500">Không có công việc phù hợp bộ lọc.</div>`
+              ? `<div class="p-8 text-center rounded-2xl bg-white/80 dark:bg-crema/10 border border-umber/10 dark:border-crema/10 text-sm text-umber/60 dark:text-crema/60">Không có công việc phù hợp bộ lọc.</div>`
               : filtered.map(t => renderTaskCard(t)).join('')
             }
           </div>
@@ -707,16 +715,18 @@
       const subDone = subTotal > 0 ? t.subtasks.filter(s => s.done).length : 0;
 
       return `
-        <div onclick="openModal('${t.id}')" class="p-4 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 active:scale-[0.99] transition cursor-pointer">
+        <div onclick="openModal('${t.id}')" class="p-4 rounded-2xl bg-[#FFFDF9] dark:bg-[#262120] border border-umber/15 dark:border-crema/15 active:scale-[0.99] transition cursor-pointer">
           <div class="flex items-start gap-3">
             <input type="checkbox" ${t.completed ? 'checked' : ''} onclick="event.stopPropagation(); toggleTask('${t.id}')" class="custom-check mt-0.5" />
             <div class="flex-1 min-w-0">
-              <p class="text-[15px] font-semibold leading-snug ${t.completed ? 'line-through text-zinc-400 dark:text-zinc-500' : ''}">${escapeHtml(t.title)}</p>
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-[15px] font-semibold leading-snug ${t.completed ? 'line-through text-umber/40 dark:text-crema/40' : ''}">${escapeHtml(t.title)}</p>
+                <span class="text-[11px] shrink-0 mt-0.5 ${deadline.cls}">${deadline.label}</span>
+              </div>
               <div class="flex flex-wrap items-center gap-2 mt-2">
                 ${getPriorityBadge(t.priority)}
-                <span class="text-[11px] ${deadline.cls}">${deadline.label}</span>
-                <span class="text-[11px] text-zinc-400">• ${t.category}</span>
-                ${subTotal > 0 ? `<span class="text-[11px] font-medium text-zinc-500 ml-auto">${subDone}/${subTotal} bước</span>` : ''}
+                <span class="text-[11px] text-umber/55 dark:text-crema/55">• ${t.category}</span>
+                ${subTotal > 0 ? `<span class="text-[11px] font-medium text-umber/65 dark:text-crema/65 ml-auto">${subDone}/${subTotal} bước</span>` : ''}
               </div>
             </div>
           </div>
@@ -782,10 +792,10 @@
     function renderDraftSubtasks() {
       const list = document.getElementById('subtask-draft-list');
       list.innerHTML = draftSubtasks.map((s, idx) => `
-        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-zinc-700/60">
+        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-umber/5 dark:bg-crema/10 border border-umber/10 dark:border-crema/10">
           <input type="checkbox" ${s.done ? 'checked' : ''} onchange="draftSubtasks[${idx}].done = this.checked" class="custom-check !w-4 !h-4" />
-          <span class="flex-1 text-xs font-medium ${s.done ? 'line-through text-zinc-400' : ''}">${escapeHtml(s.title)}</span>
-          <button type="button" onclick="draftSubtasks.splice(${idx},1);renderDraftSubtasks();" class="text-zinc-400 hover:text-red-500 text-xs px-1">✕</button>
+          <span class="flex-1 text-xs font-medium ${s.done ? 'line-through text-umber/45 dark:text-crema/45' : ''}">${escapeHtml(s.title)}</span>
+          <button type="button" onclick="draftSubtasks.splice(${idx},1);renderDraftSubtasks();" class="text-umber/45 dark:text-crema/45 hover:text-red-500 text-xs px-1">✕</button>
         </div>
       `).join('');
     }
