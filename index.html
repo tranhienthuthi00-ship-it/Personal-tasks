@@ -18,20 +18,21 @@
             display: ['"Comfortaa"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           },
           colors: {
-            umber: '#08113E',
-            crema: '#F8F9FC',
+            umber: '#2C0514',
+            crema: '#FBF3F7',
             paper: '#FFFFFF',
             accentYellow: '#F5B800',
-            accentPill: '#EEF1FA',
+            accentPill: '#F5E4EC',
             accentGreen: '#2E7D32',
+            accentIndigo: '#6366F1',
             ios: {
-              bg: '#F8F9FC',
+              bg: '#FBF3F7',
               card: '#FFFFFF',
-              darkBg: '#070C24',
-              darkCard: '#10183A',
-              darkSecondary: '#192452',
-              border: '#DCE2F2',
-              darkBorder: '#243269'
+              darkBg: '#16060D',
+              darkCard: '#240B16',
+              darkSecondary: '#341020',
+              border: '#F0DCE5',
+              darkBorder: '#47182D'
             }
           }
         }
@@ -40,7 +41,6 @@
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&subset=vietnamese&display=swap" rel="stylesheet">
   <style>
-    /* Tối ưu trải nghiệm chạm và cuộn trên iOS */
     * { -webkit-tap-highlight-color: transparent; }
     body {
       font-family: "Comfortaa", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
@@ -55,7 +55,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Hiệu ứng chuyển tab và modal mượt mà */
     @keyframes slideUp {
       from { transform: translate(-50%, 100%); opacity: 0.5; }
       to { transform: translate(-50%, 0); opacity: 1; }
@@ -68,20 +67,19 @@
     }
     .animate-fade-in { animation: fadeIn 0.2s ease-out; }
 
-    /* Checkbox tối giản kiểu iOS */
     .custom-check {
       appearance: none;
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 1.8px solid #08113E;
+      border: 1.8px solid #6E768A;
       display: grid;
       place-content: center;
       transition: all 0.2s ease;
       cursor: pointer;
       flex-shrink: 0;
     }
-    .dark .custom-check { border-color: #DCE2F2; }
+    .dark .custom-check { border-color: #D4B8C4; }
     .custom-check::before {
       content: "";
       width: 10px;
@@ -92,20 +90,17 @@
       margin-top: -2px;
       transition: transform 0.15s ease-in-out;
     }
-    .dark .custom-check::before {
-      border-color: #070C24;
-    }
+    .dark .custom-check::before { border-color: #16060D; }
     .custom-check:checked {
-      background-color: #08113E;
-      border-color: #08113E;
+      background-color: #2C0514;
+      border-color: #2C0514;
     }
     .dark .custom-check:checked {
-      background-color: #DCE2F2;
-      border-color: #DCE2F2;
+      background-color: #F5E4EC;
+      border-color: #F5E4EC;
     }
     .custom-check:checked::before { transform: rotate(-45deg) scale(1); }
 
-    /* Sửa lỗi tràn khung input date/time trên iOS Safari */
     input[type="date"],
     input[type="time"] {
       -webkit-appearance: none;
@@ -121,57 +116,44 @@
       text-align: left;
       margin: 0;
     }
-
-    /* Chống iOS Safari tự động zoom khi chạm vào ô nhập liệu (bắt buộc >= 16px) */
-    input, select, textarea {
-      font-size: 16px !important;
-    }
-    html, body {
-      touch-action: manipulation;
-    }
+    input, select, textarea { font-size: 16px !important; }
+    html, body { touch-action: manipulation; }
   </style>
 </head>
-<body class="bg-crema dark:bg-[#070C24] text-umber dark:text-crema min-h-screen flex justify-center selection:bg-umber selection:text-crema">
+<body class="bg-crema dark:bg-[#16060D] text-umber dark:text-crema min-h-screen flex justify-center selection:bg-umber selection:text-crema">
 
   <!-- Khung mô phỏng màn hình iPhone trên Desktop, full width trên Mobile -->
-  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-crema dark:bg-[#070C24] sm:border-x sm:border-umber/15 dark:sm:border-crema/15">
+  <div class="w-full max-w-md min-h-screen flex flex-col relative bg-crema dark:bg-[#16060D] sm:border-x sm:border-umber/10 dark:sm:border-crema/10">
 
-    <!-- Header cố định -->
-    <header class="sticky top-0 z-30 bg-crema/90 dark:bg-[#070C24]/90 backdrop-blur-xl border-b border-umber/15 dark:border-crema/15 safe-top">
-      <div class="px-5 py-3.5 flex items-center justify-between">
-        <div>
-          <p id="current-date" class="text-[11px] font-semibold uppercase tracking-widest text-umber/65 dark:text-crema/65"></p>
-          <h1 id="header-title" class="text-[28px] leading-tight font-bold tracking-tight mt-0.5">Hello, Ms Hien 🪄</h1>
-        </div>
-        <div class="flex items-center gap-2">
-          <!-- Nút mở Cài đặt -->
-          <button onclick="openSettingsModal()" aria-label="Cài đặt" class="w-9 h-9 rounded-full flex items-center justify-center bg-accentPill dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-          </button>
-        </div>
+    <!-- Header cố định (Icon cài đặt bên trái ngang hàng tiêu đề) -->
+    <header class="sticky top-0 z-30 bg-crema/90 dark:bg-[#16060D]/90 backdrop-blur-xl safe-top">
+      <div class="px-5 pt-4 pb-2 flex items-center gap-2.5">
+        <button onclick="openSettingsModal()" aria-label="Cài đặt" class="w-8 h-8 rounded-full flex items-center justify-center text-umber dark:text-crema active:scale-95 transition shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+        <h1 id="header-title" class="text-[24px] leading-tight font-bold tracking-tight truncate">Hello, Ms Hien 🪄</h1>
+        <p id="current-date" class="hidden"></p>
       </div>
     </header>
 
     <!-- Nội dung chính -->
-    <main id="main-content" class="flex-1 px-4 pt-4 pb-28 overflow-y-auto no-scrollbar">
-      <!-- Render động bằng JS -->
-    </main>
+    <main id="main-content" class="flex-1 px-4 pt-2 pb-32 overflow-y-auto no-scrollbar"></main>
 
     <!-- Nút Quick Add (+) nổi -->
-    <button onclick="openModal()" aria-label="Thêm công việc mới" class="fixed bottom-28 right-5 sm:right-[calc(50%-204px)] z-40 w-14 h-14 rounded-full bg-umber dark:bg-accentYellow text-crema dark:text-umber shadow-xl shadow-umber/25 dark:shadow-black/30 flex items-center justify-center active:scale-90 transition">
+    <button onclick="openModal()" aria-label="Thêm công việc mới" class="fixed bottom-24 right-5 sm:right-[calc(50%-204px)] z-40 w-14 h-14 rounded-full bg-umber dark:bg-crema text-crema dark:text-umber shadow-xl shadow-umber/30 flex items-center justify-center active:scale-90 transition">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
       </svg>
     </button>
 
-    <!-- Thanh điều hướng dưới cùng (Bottom Tab Bar chuẩn iOS) -->
-    <nav class="fixed bottom-0 w-full max-w-md z-30 bg-paper/95 dark:bg-[#10183A]/95 backdrop-blur-xl border-t border-umber/15 dark:border-crema/15 pb-[max(22px,env(safe-area-inset-bottom))]">
-      <div class="grid grid-cols-4 h-16 px-2 pt-1">
+    <!-- Thanh điều hướng dạng viên thuốc nổi (Floating Pill Bottom Bar) -->
+    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[416px] z-30 bg-white/95 dark:bg-[#240B16]/95 backdrop-blur-xl rounded-[32px] shadow-[0_8px_30px_rgba(44,5,20,0.08)] border border-umber/5 dark:border-crema/10 px-2">
+      <div class="grid grid-cols-4 h-16">
         <button onclick="switchTab('dashboard')" data-tab="dashboard" class="tab-btn flex flex-col items-center justify-center gap-1 text-umber dark:text-crema transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
           <span class="text-[10px] font-semibold">Tổng quan</span>
         </button>
 
@@ -195,18 +177,18 @@
     <!-- Modal Thêm / Chỉnh sửa Công việc -->
     <div id="task-modal" class="fixed inset-0 z-50 hidden">
       <div onclick="closeModal()" class="absolute inset-0 bg-umber/45 backdrop-blur-[2px]"></div>
-      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-[#10183A] rounded-t-3xl p-5 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto no-scrollbar safe-bottom border-t border-umber/15 dark:border-crema/15">
-        <div class="w-10 h-1 bg-umber/25 dark:bg-crema/25 rounded-full mx-auto mb-4"></div>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-[#240B16] rounded-t-3xl p-5 shadow-2xl animate-slide-up max-h-[90vh] overflow-y-auto no-scrollbar safe-bottom border-t border-umber/10 dark:border-crema/10">
+        <div class="w-10 h-1 bg-umber/20 dark:bg-crema/20 rounded-full mx-auto mb-4"></div>
         <div class="flex items-center justify-between mb-4">
           <h2 id="modal-title" class="text-lg font-bold">Việc mới</h2>
-          <button onclick="closeModal()" class="text-sm font-medium text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema px-2 py-1">Hủy</button>
+          <button onclick="closeModal()" class="text-sm font-medium text-umber/60 dark:text-crema/60 px-2 py-1">Hủy</button>
         </div>
 
         <form id="task-form" onsubmit="saveTask(event)" class="space-y-4">
           <input type="hidden" id="task-id" />
 
           <div>
-            <input type="text" id="task-title" required placeholder="Tên công việc..." class="w-full px-4 py-3 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber dark:focus:ring-crema placeholder:text-umber/40 dark:placeholder:text-crema/40" />
+            <input type="text" id="task-title" required placeholder="Tên công việc..." class="w-full px-4 py-3 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber/30 placeholder:text-umber/40 dark:placeholder:text-crema/40" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -266,15 +248,14 @@
 
           <div>
             <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Ghi chú</label>
-            <textarea id="task-notes" rows="2" placeholder="Chi tiết, checklist chuẩn bị..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber dark:focus:ring-crema placeholder:text-umber/40 dark:placeholder:text-crema/40"></textarea>
+            <textarea id="task-notes" rows="2" placeholder="Chi tiết, checklist chuẩn bị..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber/30 placeholder:text-umber/40 dark:placeholder:text-crema/40"></textarea>
           </div>
 
           <div>
             <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Liên kết đính kèm</label>
-            <input type="url" id="task-link" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber dark:focus:ring-crema placeholder:text-umber/40 dark:placeholder:text-crema/40" />
+            <input type="url" id="task-link" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber/30 placeholder:text-umber/40 dark:placeholder:text-crema/40" />
           </div>
 
-          <!-- Subtasks (Checklist) -->
           <div>
             <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Việc nhỏ (Subtasks)</label>
             <div id="subtask-draft-list" class="space-y-2 mb-2"></div>
@@ -299,24 +280,22 @@
     <!-- Modal Cài đặt -->
     <div id="settings-modal" class="fixed inset-0 z-50 hidden">
       <div onclick="closeSettingsModal()" class="absolute inset-0 bg-umber/45 backdrop-blur-[2px]"></div>
-      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-[#10183A] rounded-t-3xl p-5 shadow-2xl animate-slide-up max-h-[85vh] overflow-y-auto no-scrollbar safe-bottom border-t border-umber/15 dark:border-crema/15">
-        <div class="w-10 h-1 bg-umber/25 dark:bg-crema/25 rounded-full mx-auto mb-4"></div>
+      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-[#240B16] rounded-t-3xl p-5 shadow-2xl animate-slide-up max-h-[85vh] overflow-y-auto no-scrollbar safe-bottom border-t border-umber/10 dark:border-crema/10">
+        <div class="w-10 h-1 bg-umber/20 dark:bg-crema/20 rounded-full mx-auto mb-4"></div>
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-lg font-bold">Cài đặt</h2>
-          <button onclick="closeSettingsModal()" class="text-sm font-medium text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema px-2 py-1">Đóng</button>
+          <button onclick="closeSettingsModal()" class="text-sm font-medium text-umber/60 dark:text-crema/60 px-2 py-1">Đóng</button>
         </div>
 
         <div class="space-y-4">
-          <!-- Sửa tên hiển thị -->
           <div>
             <label class="block text-[11px] font-semibold text-umber/60 dark:text-crema/60 uppercase tracking-wider mb-1.5 ml-1">Tên hiển thị (Tổng quan)</label>
             <div class="flex gap-2">
-              <input type="text" id="settings-name-input" placeholder="Hello, Ms Hien 🪄" class="flex-1 px-4 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber dark:focus:ring-crema" />
+              <input type="text" id="settings-name-input" placeholder="Hello, Ms Hien 🪄" class="flex-1 px-4 py-2.5 rounded-2xl bg-umber/5 dark:bg-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber/30" />
               <button type="button" onclick="saveUserName()" class="px-4 py-2.5 rounded-2xl bg-umber dark:bg-crema text-crema dark:text-umber text-xs font-semibold active:scale-95 transition">Lưu</button>
             </div>
           </div>
 
-          <!-- Đổi theme -->
           <div class="flex items-center justify-between p-3.5 rounded-2xl bg-umber/5 dark:bg-crema/10">
             <div>
               <p class="text-sm font-semibold">Giao diện (Theme)</p>
@@ -327,7 +306,6 @@
             </button>
           </div>
 
-          <!-- Xuất / Nhập dữ liệu toàn app -->
           <div class="p-3.5 rounded-2xl bg-umber/5 dark:bg-crema/10 space-y-2.5">
             <div>
               <p class="text-sm font-semibold">Dữ liệu ứng dụng</p>
@@ -345,35 +323,18 @@
       </div>
     </div>
 
-    <!-- Thông báo Toast (thay thế alert) -->
+    <!-- Thông báo Toast -->
     <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-umber dark:bg-crema text-crema dark:text-umber text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
-
-    <!-- Menu nhấn giữ chuyển nhanh trạng thái Content TikTok -->
-    <div id="tiktok-status-sheet" class="fixed inset-0 z-50 hidden">
-      <div onclick="closeTikTokStatusSheet()" class="absolute inset-0 bg-umber/45 backdrop-blur-[2px]"></div>
-      <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white dark:bg-[#10183A] rounded-t-3xl p-5 shadow-2xl animate-slide-up safe-bottom border-t border-umber/15 dark:border-crema/15">
-        <div class="w-10 h-1 bg-umber/25 dark:bg-crema/25 rounded-full mx-auto mb-4"></div>
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-bold">Chuyển trạng thái Content</h3>
-          <button onclick="closeTikTokStatusSheet()" class="text-sm font-medium text-umber/60 dark:text-crema/60 px-2 py-1">Đóng</button>
-        </div>
-        <p id="tiktok-sheet-title" class="text-xs text-umber/65 dark:text-crema/65 mb-3 truncate"></p>
-        <div id="tiktok-sheet-options" class="grid grid-cols-2 gap-2.5"></div>
-      </div>
-    </div>
 
   </div>
 
   <script>
-    // ==========================================
-    // QUẢN LÝ DỮ LIỆU & TRẠNG THÁI (STATE)
-    // ==========================================
     const STORAGE_KEY = 'taskflow_minimal_ios_v1';
     const THEME_KEY = 'taskflow_theme_v1';
     const NAME_KEY = 'taskflow_user_greeting_v1';
 
     let currentTab = 'dashboard';
-    let timelineDay = 'today'; // 'today' | 'tomorrow'
+    let timelineDay = 'today';
     let searchQuery = '';
     let filters = { status: 'all', priority: 'all', category: 'all', day: 'all' };
     let showFilterMenu = false;
@@ -382,9 +343,9 @@
     let calendarMonth = new Date().getMonth();
     let calendarYear = new Date().getFullYear();
     let userGreeting = localStorage.getItem(NAME_KEY) || 'Hello, Ms Hien 🪄';
+
     function getTodayStr() {
-      const now = new Date();
-      return now.toISOString().split('T')[0];
+      return new Date().toISOString().split('T')[0];
     }
 
     function getTomorrowStr() {
@@ -393,10 +354,9 @@
       return d.toISOString().split('T')[0];
     }
 
-    // Dữ liệu mẫu ban đầu nếu LocalStorage trống
     function getDefaultTasks() {
       const today = getTodayStr();
-      const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+      const tomorrow = getTomorrowStr();
       return [
         {
           id: 't1',
@@ -456,10 +416,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
     }
 
-    // Khởi tạo giao diện sáng / tối
     function initTheme() {
-      const savedTheme = localStorage.getItem(THEME_KEY);
-      if (savedTheme === 'dark') {
+      if (localStorage.getItem(THEME_KEY) === 'dark') {
         document.documentElement.classList.add('dark');
       } else {
         document.documentElement.classList.remove('dark');
@@ -475,8 +433,9 @@
     function updateThemeLabel() {
       const label = document.getElementById('settings-theme-label');
       if (!label) return;
-      const isDark = document.documentElement.classList.contains('dark');
-      label.textContent = isDark ? 'Đang dùng chế độ Tối' : 'Đang dùng chế độ Sáng';
+      label.textContent = document.documentElement.classList.contains('dark')
+        ? 'Đang dùng chế độ Tối'
+        : 'Đang dùng chế độ Sáng';
     }
 
     function openSettingsModal() {
@@ -490,8 +449,7 @@
     }
 
     function saveUserName() {
-      const input = document.getElementById('settings-name-input');
-      const val = input.value.trim();
+      const val = document.getElementById('settings-name-input').value.trim();
       userGreeting = val || 'Hello, Ms Hien 🪄';
       localStorage.setItem(NAME_KEY, userGreeting);
       if (currentTab === 'dashboard') {
@@ -500,14 +458,6 @@
       showToast('Đã cập nhật tên hiển thị');
     }
 
-    // Hiển thị ngày hiện tại trên header
-    function renderDateHeader() {
-      const options = { weekday: 'long', day: 'numeric', month: 'long' };
-      const dateText = new Date().toLocaleDateString('vi-VN', options);
-      document.getElementById('current-date').textContent = dateText;
-    }
-
-    // Hiển thị Toast thông báo nhanh
     let toastTimer;
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -521,45 +471,38 @@
       }, 1800);
     }
 
-    // ==========================================
-    // HÀM TIỆN ÍCH DEADLINE & ƯU TIÊN
-    // ==========================================
     const priorityWeight = { high: 3, medium: 2, low: 1 };
-    const priorityLabel = { high: 'Cao', medium: 'TB', low: 'Thấp' };
 
     function getDeadlineStatus(task) {
-      if (task.completed) return { label: 'Đã xong', cls: 'text-zinc-400 dark:text-zinc-500' };
+      if (task.completed) return { label: 'Đã xong', cls: 'text-umber/40 dark:text-crema/40' };
       const now = new Date();
       const due = new Date(`${task.date}T${task.time}:00`);
-      const diffMs = due - now;
-      const isToday = task.date === getTodayStr();
-
-      if (diffMs < 0) {
+      if (due < now) {
         return { label: 'Quá hạn', cls: 'text-red-600 dark:text-red-400 font-semibold' };
       }
-      if (isToday) {
-        return { label: `Hôm nay · ${task.time}`, cls: 'text-amber-600 dark:text-amber-400 font-medium' };
+      if (task.date === getTodayStr()) {
+        return { label: 'Hôm nay', cls: 'text-amber-600 dark:text-amber-400 font-medium' };
       }
-      const [, m, d] = task.date.split('-');
-      return { label: `${d}/${m} · ${task.time}`, cls: 'text-zinc-500 dark:text-zinc-400' };
+      const [y, m, d] = task.date.split('-');
+      return { label: `${d}/${m}/${y}`, cls: 'text-umber/55 dark:text-crema/55' };
     }
 
     function getPriorityBadge(priority) {
       if (priority === 'high') {
-        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide bg-accentYellow text-umber border border-accentYellow">Cao</span>`;
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-accentYellow text-umber">Cao</span>`;
       }
       if (priority === 'medium') {
-        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-accentPill text-umber border border-umber/15 dark:bg-[#192452] dark:text-crema dark:border-crema/20">TB</span>`;
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-accentPill text-umber dark:bg-crema/15 dark:text-crema">TB</span>`;
       }
-      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold tracking-wide bg-transparent text-umber/75 border border-umber/25 dark:text-crema/75 dark:border-crema/25">Thấp</span>`;
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold border border-umber/20 text-umber/75 dark:border-crema/20 dark:text-crema/75">Thấp</span>`;
     }
 
     function getTikTokStatusBadge(status) {
       const map = {
         idea: { label: '💡 Ý tưởng', cls: 'bg-accentPill text-umber dark:bg-crema/15 dark:text-crema' },
         script: { label: '✍️ Kịch bản', cls: 'bg-accentPill text-umber dark:bg-crema/15 dark:text-crema' },
-        filming: { label: '🎬 Đang quay', cls: 'bg-accentYellow/25 text-umber dark:bg-accentYellow/20 dark:text-accentYellow' },
-        editing: { label: '✂️ Đang edit', cls: 'bg-accentYellow/25 text-umber dark:bg-accentYellow/20 dark:text-accentYellow' },
+        filming: { label: '🎬 Đang quay', cls: 'bg-accentYellow/25 text-umber dark:text-accentYellow' },
+        editing: { label: '✂️ Đang edit', cls: 'bg-accentYellow/25 text-umber dark:text-accentYellow' },
         scheduled: { label: '📅 Chờ đăng', cls: 'bg-umber/10 text-umber dark:bg-crema/20 dark:text-crema' },
         posted: { label: '🚀 Đã đăng', cls: 'bg-umber text-crema dark:bg-crema dark:text-umber' }
       };
@@ -571,8 +514,7 @@
       const cat = document.getElementById('task-category').value;
       const wrap = document.getElementById('tiktok-status-wrap');
       if (wrap) {
-        if (cat === 'TikTok') wrap.classList.remove('hidden');
-        else wrap.classList.add('hidden');
+        wrap.classList.toggle('hidden', cat !== 'TikTok');
       }
     }
 
@@ -588,17 +530,12 @@
       else if (repeat === 'weekly') dt.setDate(dt.getDate() + 7);
       else if (repeat === 'monthly') dt.setMonth(dt.getMonth() + 1);
       else if (repeat === 'yearly') dt.setFullYear(dt.getFullYear() + 1);
-      const yy = dt.getFullYear();
-      const mm = String(dt.getMonth() + 1).padStart(2, '0');
-      const dd = String(dt.getDate()).padStart(2, '0');
-      return `${yy}-${mm}-${dd}`;
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
     }
 
-    // ==========================================
-    // ĐIỀU HƯỚNG TAB
-    // ==========================================
     function switchTab(tab) {
       currentTab = tab;
+      showFilterMenu = false;
       const titles = {
         dashboard: userGreeting,
         timeline: timelineDay === 'tomorrow' ? 'Timeline ngày mai' : 'Timeline hôm nay',
@@ -610,21 +547,15 @@
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const isActive = btn.dataset.tab === tab || (tab === 'tiktok' && btn.dataset.tab === 'tasks');
-        if (isActive) {
-          btn.classList.remove('text-umber/45', 'dark:text-crema/45');
-          btn.classList.add('text-umber', 'dark:text-crema');
-        } else {
-          btn.classList.add('text-umber/45', 'dark:text-crema/45');
-          btn.classList.remove('text-umber', 'dark:text-crema');
-        }
+        btn.classList.toggle('text-umber', isActive);
+        btn.classList.toggle('dark:text-crema', isActive);
+        btn.classList.toggle('text-umber/45', !isActive);
+        btn.classList.toggle('dark:text-crema/45', !isActive);
       });
 
       render();
     }
 
-    // ==========================================
-    // RENDER CÁC MÀN HÌNH
-    // ==========================================
     function render() {
       const container = document.getElementById('main-content');
       if (currentTab === 'dashboard') {
@@ -640,58 +571,15 @@
       }
     }
 
-    // 1. Màn hình Tổng quan (Dashboard)
-    function renderDashboard() {
-      const today = getTodayStr();
-      const tomorrow = getTomorrowStr();
-      const todayTasks = tasks.filter(t => t.date === today);
-      const tomorrowTasks = tasks.filter(t => t.date === tomorrow);
-      const completedAll = tasks.filter(t => t.completed).length;
-
-      // Tính % tiến độ chính xác trên tổng số công việc (có cộng dồn tiến độ của subtasks)
-      const totalProgress = tasks.reduce((sum, t) => {
-        if (t.completed) return sum + 1;
-        if (t.subtasks && t.subtasks.length > 0) {
-          const doneSubs = t.subtasks.filter(s => s.done).length;
-          return sum + (doneSubs / t.subtasks.length);
-        }
-        return sum;
-      }, 0);
-      const pct = tasks.length ? Math.round((totalProgress / tasks.length) * 100) : 0;
-
-      const overdueCount = tasks.filter(t => !t.completed && new Date(`${t.date}T${t.time}:00`) < new Date()).length;
-      const highPending = tasks.filter(t => !t.completed && t.priority === 'high').length;
-
-      // Dữ liệu biểu đồ Donut phân bổ theo Danh mục
-      const catColors = {
-        'Công việc': '#F5B800',
-        'Cá nhân': '#DCE2F2',
-        'Học tập': '#60A5FA',
-        'Sức khỏe': '#4ADE80',
-        'TikTok': '#FB7185'
-      };
-      const categories = ['Công việc', 'Cá nhân', 'Học tập', 'Sức khỏe', 'TikTok'];
-      const catStats = categories.map(cat => {
-        const list = tasks.filter(t => t.category === cat);
-        const done = list.filter(t => t.completed).length;
-        const rate = list.length ? Math.round((done / list.length) * 100) : 0;
-        return { cat, total: list.length, done, rate, color: catColors[cat] || '#DCE2F2' };
-      });
-      const totalTasks = tasks.length || 1;
-      let currentDeg = 0;
-      const donutSegments = catStats
-        .filter(s => s.total > 0)
-        .map(s => {
-          const start = currentDeg;
-          const slice = (s.total / totalTasks) * 360;
-          currentDeg += slice;
-          return `${s.color} ${start.toFixed(1)}deg ${currentDeg.toFixed(1)}deg`;
+    // 1. DASHBOARD (Chart danh mục cũ + bỏ Gợi ý hôm nay)
+    function getDashboardResults(q) {
+      if (q) {
+        return tasks.filter(t => {
+          const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
+          return hay.includes(q);
         });
-      const donutBg = donutSegments.length
-        ? `conic-gradient(${donutSegments.join(', ')})`
-        : 'rgba(248,249,252,0.18)';
-
-      const upcoming = tasks
+      }
+      return tasks
         .filter(t => !t.completed)
         .sort((a, b) => {
           if (priorityWeight[b.priority] !== priorityWeight[a.priority]) {
@@ -700,77 +588,102 @@
           return `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`);
         })
         .slice(0, 5);
+    }
+
+    function renderDashboard() {
+      const totalProgress = tasks.reduce((sum, t) => {
+        if (t.completed) return sum + 1;
+        if (t.subtasks && t.subtasks.length > 0) {
+          return sum + (t.subtasks.filter(s => s.done).length / t.subtasks.length);
+        }
+        return sum;
+      }, 0);
+      const pct = tasks.length ? Math.round((totalProgress / tasks.length) * 100) : 0;
+
+      const catDefs = [
+        { name: 'Công việc', color: '#2C0514' },
+        { name: 'Cá nhân', color: '#D9468F' },
+        { name: 'Học tập', color: '#7A1C4B' },
+        { name: 'Sức khỏe', color: '#F48FB1' },
+        { name: 'TikTok', color: '#A61B5C' }
+      ];
+
+      const catStats = catDefs.map(c => {
+        const list = tasks.filter(t => t.category === c.name);
+        const done = list.filter(t => t.completed).length;
+        return { ...c, total: list.length, done };
+      });
+
+      const totalCatCount = catStats.reduce((s, c) => s + c.total, 0);
+      let gradientParts = [];
+      let currentDeg = 0;
+      if (totalCatCount > 0) {
+        catStats.forEach(c => {
+          if (c.total > 0) {
+            const deg = (c.total / totalCatCount) * 360;
+            gradientParts.push(`${c.color} ${currentDeg.toFixed(1)}deg ${(currentDeg + deg).toFixed(1)}deg`);
+            currentDeg += deg;
+          }
+        });
+      }
+      const donutBg = gradientParts.length > 0
+        ? `conic-gradient(${gradientParts.join(', ')})`
+        : 'conic-gradient(#F5E4EC 0deg 360deg)';
 
       const q = searchQuery.trim().toLowerCase();
-      const searchResults = q
-        ? tasks.filter(t => {
-            const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
-            return hay.includes(q);
-          })
-        : upcoming;
+      const searchResults = getDashboardResults(q);
 
       return `
         <div class="space-y-4 animate-fade-in">
-          <!-- Ô tìm kiếm nhanh ngay trên trang Tổng quan -->
+          <!-- Ô tìm kiếm bo tròn dạng viên thuốc -->
           <div class="relative">
-            <input id="dashboard-search-input" type="search" value="${escapeHtml(searchQuery)}" oninput="handleDashboardSearch(this.value)" placeholder="Tìm tên công việc, ghi chú, link..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-umber/30 dark:focus:ring-crema/30 placeholder:text-umber/40 dark:placeholder:text-crema/40" />
-            <svg class="w-4 h-4 text-umber/45 dark:text-crema/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <input id="dashboard-search-input" type="search" value="${escapeHtml(searchQuery)}" oninput="handleDashboardSearch(this.value)" placeholder="Tìm kiếm mọi thứ của bạn..." class="w-full pl-11 pr-4 py-3.5 rounded-full bg-white dark:bg-[#240B16] shadow-[0_4px_20px_rgba(44,5,20,0.05)] border border-umber/5 dark:border-crema/10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-umber/20 placeholder:text-umber/45 dark:placeholder:text-crema/45" />
+            <svg class="w-5 h-5 text-umber/55 dark:text-crema/55 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
             </svg>
           </div>
 
-          <!-- Khối thống nhất: Tiến độ + Biểu đồ thông minh -->
-          <div class="p-5 rounded-3xl bg-umber dark:bg-[#192452] text-crema shadow-lg shadow-umber/15 space-y-4">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <p class="text-[11px] uppercase tracking-widest opacity-70 font-semibold">Tiến độ tổng thể</p>
-                <h2 class="text-2xl font-bold mt-1">${completedAll}/${tasks.length} công việc</h2>
-                <p class="text-[11px] opacity-75 mt-1">${todayTasks.length} việc hôm nay · ${highPending} ưu tiên cao</p>
-              </div>
-              <div class="text-right">
-                <div class="text-3xl font-bold tracking-tight text-accentYellow">${pct}%</div>
-                <span class="text-[10px] opacity-75">Hoàn thành</span>
-              </div>
+          <!-- Thẻ Chart phân bổ theo Danh mục (giữ chart cũ) -->
+          <div class="p-4 rounded-[28px] bg-white dark:bg-[#240B16] shadow-[0_6px_24px_rgba(44,5,20,0.06)] border border-umber/5 dark:border-crema/10">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-umber/65 dark:text-crema/65">Danh mục</span>
+              <span class="text-xs font-bold text-umber dark:text-crema">${pct}% hoàn thành</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-accentPill dark:bg-crema/15 overflow-hidden mb-4">
+              <div class="h-full bg-[#A61B5C] dark:bg-[#F48FB1] rounded-full transition-all duration-300" style="width:${pct}%"></div>
             </div>
 
-            <div class="w-full h-2.5 rounded-full bg-crema/15 overflow-hidden">
-              <div class="h-full rounded-full bg-accentYellow transition-all duration-500" style="width: ${pct}%"></div>
-            </div>
-
-            <div class="grid grid-cols-12 gap-3 items-center pt-1 border-t border-crema/15">
-              <!-- Biểu đồ tròn phân bổ theo Danh mục -->
-              <div class="col-span-5 flex flex-col items-center justify-center">
-                <div class="w-20 h-20 rounded-full relative flex items-center justify-center" style="background: ${donutBg};">
-                  <div class="w-12 h-12 rounded-full bg-umber dark:bg-[#192452] flex flex-col items-center justify-center">
-                    <span class="text-xs font-bold leading-none">${tasks.length}</span>
-                    <span class="text-[9px] opacity-70 mt-0.5">việc</span>
+            <div class="grid grid-cols-12 gap-4 items-center">
+              <div class="col-span-4 flex flex-col items-center">
+                <div class="w-24 h-24 rounded-full flex items-center justify-center" style="background:${donutBg};">
+                  <div class="w-16 h-16 rounded-full bg-white dark:bg-[#240B16] flex flex-col items-center justify-center">
+                    <span class="text-sm font-bold leading-none">${tasks.length}</span>
+                    <span class="text-[10px] text-umber/60 dark:text-crema/60 mt-0.5">việc</span>
                   </div>
-                </div>
-                <div class="flex flex-wrap justify-center gap-x-2 gap-y-1 mt-2 text-[9px] opacity-85">
-                  ${catStats.filter(s => s.total > 0).map(s => `
-                    <span class="inline-flex items-center gap-1"><i class="w-1.5 h-1.5 rounded-full inline-block" style="background:${s.color}"></i>${s.cat}</span>
-                  `).join('')}
                 </div>
               </div>
 
-              <!-- Thanh tiến độ theo danh mục -->
-              <div class="col-span-7 space-y-2">
-                ${catStats.map(s => `
-                  <div>
-                    <div class="flex items-center justify-between text-[10px] mb-0.5">
-                      <span class="inline-flex items-center gap-1.5 font-medium opacity-90"><i class="w-2 h-2 rounded-full inline-block" style="background:${s.color}"></i>${s.cat}</span>
-                      <span class="opacity-75">${s.done}/${s.total}</span>
+              <div class="col-span-8 space-y-2.5">
+                ${catStats.map(c => {
+                  const p = c.total ? Math.round((c.done / c.total) * 100) : 0;
+                  return `
+                    <div>
+                      <div class="flex justify-between items-center text-xs mb-1">
+                        <span class="font-medium inline-flex items-center gap-1.5">
+                          <i class="w-2 h-2 rounded-full inline-block shrink-0" style="background:${c.color}"></i>${c.name}
+                        </span>
+                        <span class="text-umber/60 dark:text-crema/60">${c.done}/${c.total}</span>
+                      </div>
+                      <div class="w-full h-1.5 rounded-full bg-accentPill dark:bg-crema/15 overflow-hidden">
+                        <div class="h-full rounded-full transition-all duration-300" style="width:${p}%; background:${c.color};"></div>
+                      </div>
                     </div>
-                    <div class="w-full h-1.5 rounded-full bg-crema/15 overflow-hidden">
-                      <div class="h-full rounded-full transition-all duration-500" style="width: ${s.rate}%; background:${s.color}"></div>
-                    </div>
-                  </div>
-                `).join('')}
+                  `;
+                }).join('')}
               </div>
             </div>
           </div>
 
-          <!-- Việc cần xử lý tiếp theo / Kết quả tìm kiếm -->
           <div id="dashboard-results">
             ${renderDashboardResultsHtml(searchResults, q)}
           </div>
@@ -780,18 +693,32 @@
 
     function renderDashboardResultsHtml(searchResults, q) {
       return `
-        <div class="flex items-center justify-between mb-2.5 px-1">
-          <h3 class="text-sm font-bold">${q ? `Kết quả tìm kiếm (${searchResults.length})` : 'Việc ưu tiên tiếp theo'}</h3>
-          ${q
-            ? `<button onclick="clearDashboardSearch()" class="text-xs font-semibold text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema">Xóa tìm</button>`
-            : `<button onclick="switchTab('tasks')" class="text-xs font-semibold text-umber/60 dark:text-crema/60 hover:text-umber dark:hover:text-crema">Xem tất cả</button>`
-          }
-        </div>
-        <div class="space-y-2.5">
-          ${searchResults.length === 0
-            ? `<div class="p-6 text-center rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-sm text-umber/60 dark:text-crema/60">${q ? 'Không tìm thấy công việc phù hợp.' : 'Tuyệt vời! Bạn đã hoàn thành hết công việc.'}</div>`
-            : searchResults.map(t => renderTaskCard(t)).join('')
-          }
+        <div class="p-4 rounded-[28px] bg-white dark:bg-[#240B16] shadow-[0_6px_24px_rgba(44,5,20,0.06)] border border-umber/5 dark:border-crema/10">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <h3 class="text-sm font-bold flex items-center gap-2 text-umber dark:text-crema">
+              <svg class="w-4 h-4 text-umber/75 dark:text-crema/75" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              ${q ? `Kết quả (${searchResults.length})` : 'Việc ưu tiên tiếp theo'}
+            </h3>
+            ${q
+              ? `<button onclick="clearDashboardSearch()" class="text-xs font-semibold text-umber/60 dark:text-crema/60">Xóa tìm</button>`
+              : `<button onclick="switchTab('tasks')" class="text-xs font-semibold text-umber/75 dark:text-crema/75">Xem tất cả</button>`
+            }
+          </div>
+          <div class="divide-y divide-umber/5 dark:divide-crema/10">
+            ${searchResults.length === 0
+              ? `<div class="py-5 text-center text-sm text-umber/55 dark:text-crema/55">${q ? 'Không tìm thấy công việc phù hợp.' : 'Tuyệt vời! Bạn đã hoàn thành hết công việc.'}</div>`
+              : searchResults.map(t => {
+                  const deadline = getDeadlineStatus(t);
+                  return `
+                    <div onclick="openModal('${t.id}')" class="py-2.5 flex items-center gap-3 cursor-pointer active:opacity-75 transition">
+                      <input type="checkbox" ${t.completed ? 'checked' : ''} onclick="event.stopPropagation(); toggleTask('${t.id}')" class="custom-check" />
+                      <p class="flex-1 text-sm font-medium truncate ${t.completed ? 'line-through text-umber/40 dark:text-crema/40' : 'text-umber dark:text-crema'}">${escapeHtml(t.title)}</p>
+                      <span class="text-xs shrink-0 ${deadline.cls}">${deadline.label}</span>
+                    </div>
+                  `;
+                }).join('')
+            }
+          </div>
         </div>
       `;
     }
@@ -801,22 +728,7 @@
       const resultsEl = document.getElementById('dashboard-results');
       if (!resultsEl) return;
       const q = searchQuery.trim().toLowerCase();
-      const upcoming = tasks
-        .filter(t => !t.completed)
-        .sort((a, b) => {
-          if (priorityWeight[b.priority] !== priorityWeight[a.priority]) {
-            return priorityWeight[b.priority] - priorityWeight[a.priority];
-          }
-          return `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`);
-        })
-        .slice(0, 5);
-      const searchResults = q
-        ? tasks.filter(t => {
-            const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
-            return hay.includes(q);
-          })
-        : upcoming;
-      resultsEl.innerHTML = renderDashboardResultsHtml(searchResults, q);
+      resultsEl.innerHTML = renderDashboardResultsHtml(getDashboardResults(q), q);
     }
 
     function clearDashboardSearch() {
@@ -829,12 +741,11 @@
       handleDashboardSearch('');
     }
 
-    // 2. Màn hình Timeline cho ngày (Hôm nay / Ngày mai)
+    // 2. TIMELINE
     function setTimelineDay(day) {
       timelineDay = day;
-      const titleEl = document.getElementById('header-title');
-      if (currentTab === 'timeline' && titleEl) {
-        titleEl.textContent = day === 'tomorrow' ? 'Timeline ngày mai' : 'Timeline hôm nay';
+      if (currentTab === 'timeline') {
+        document.getElementById('header-title').textContent = day === 'tomorrow' ? 'Timeline ngày mai' : 'Timeline hôm nay';
       }
       render();
     }
@@ -856,7 +767,7 @@
         return `
           <div class="animate-fade-in">
             ${switcher}
-            <div class="p-8 text-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15">
+            <div class="p-8 text-center rounded-[28px] bg-white dark:bg-[#240B16] shadow-[0_6px_24px_rgba(44,5,20,0.06)]">
               <p class="text-sm text-umber/60 dark:text-crema/60">Chưa có công việc nào được lên lịch ${timelineDay === 'tomorrow' ? 'ngày mai' : 'hôm nay'}.</p>
             </div>
           </div>
@@ -867,11 +778,11 @@
         <div class="animate-fade-in">
           ${switcher}
           <div class="relative pl-14 space-y-4">
-            <div class="absolute left-[42px] top-2 bottom-2 w-px bg-umber/20 dark:bg-crema/20"></div>
+            <div class="absolute left-[42px] top-2 bottom-2 w-px bg-umber/15 dark:bg-crema/15"></div>
             ${targetTasks.map(t => `
               <div class="relative">
                 <span class="absolute -left-14 top-3.5 text-xs font-semibold text-umber/65 dark:text-crema/65 w-9 text-right">${t.time}</span>
-                <span class="absolute -left-[18px] top-4 w-2.5 h-2.5 rounded-full border-2 border-crema dark:border-[#070C24] ${t.completed ? 'bg-umber/30 dark:bg-crema/30' : (t.priority === 'high' ? 'bg-accentYellow' : 'bg-umber dark:bg-crema')}"></span>
+                <span class="absolute -left-[18px] top-4 w-2.5 h-2.5 rounded-full border-2 border-crema dark:border-[#16060D] ${t.completed ? 'bg-umber/30 dark:bg-crema/30' : (t.priority === 'high' ? 'bg-accentYellow' : 'bg-umber dark:bg-crema')}"></span>
                 ${renderTaskCard(t)}
               </div>
             `).join('')}
@@ -880,16 +791,11 @@
       `;
     }
 
-    // 2.5 Màn hình Xem bằng Lịch
+    // 3. LỊCH
     function changeCalendarMonth(delta) {
       calendarMonth += delta;
-      if (calendarMonth < 0) {
-        calendarMonth = 11;
-        calendarYear--;
-      } else if (calendarMonth > 11) {
-        calendarMonth = 0;
-        calendarYear++;
-      }
+      if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
+      else if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
       render();
     }
 
@@ -901,16 +807,14 @@
     function renderCalendar() {
       const today = getTodayStr();
       const firstDay = new Date(calendarYear, calendarMonth, 1);
-      const startWeekday = (firstDay.getDay() + 6) % 7; // Thứ 2 = 0
+      const startWeekday = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
       const monthLabel = firstDay.toLocaleDateString('vi-VN', { month: 'long', year: 'numeric' });
       const weekdays = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
       const taskDates = new Set(tasks.map(t => t.date));
       let cells = '';
-      for (let i = 0; i < startWeekday; i++) {
-        cells += `<div class="h-10"></div>`;
-      }
+      for (let i = 0; i < startWeekday; i++) cells += `<div class="h-10"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const mm = String(calendarMonth + 1).padStart(2, '0');
         const dd = String(d).padStart(2, '0');
@@ -940,30 +844,23 @@
 
       return `
         <div class="space-y-4 animate-fade-in">
-          <!-- Khung lịch tháng -->
-          <div class="p-4 rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15">
+          <div class="p-4 rounded-[28px] bg-white dark:bg-[#240B16] shadow-[0_6px_24px_rgba(44,5,20,0.06)] border border-umber/5 dark:border-crema/10">
             <div class="flex items-center justify-between mb-3 px-1">
               <button onclick="changeCalendarMonth(-1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-accentPill dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">‹</button>
               <h3 class="text-sm font-bold capitalize">${monthLabel}</h3>
               <button onclick="changeCalendarMonth(1)" class="w-8 h-8 rounded-full flex items-center justify-center bg-accentPill dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">›</button>
             </div>
-            <div class="grid grid-cols-7 gap-1 mb-1">
-              ${weekdays.map(w => `<div class="text-center text-[10px] font-semibold text-umber/45 dark:text-crema/45 py-1">${w}</div>`).join('')}
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-umber/50 dark:text-crema/50 mb-1.5">
+              ${weekdays.map(w => `<div>${w}</div>`).join('')}
             </div>
-            <div class="grid grid-cols-7 gap-1">
-              ${cells}
-            </div>
+            <div class="grid grid-cols-7 gap-1">${cells}</div>
           </div>
 
-          <!-- Công việc của ngày đang chọn -->
           <div>
-            <div class="flex items-center justify-between mb-2.5 px-1">
-              <h4 class="text-sm font-bold">Ngày ${sd}/${sm}/${sy}</h4>
-              <span class="text-xs text-umber/60 dark:text-crema/60">${dayTasks.length} việc</span>
-            </div>
+            <h3 class="text-sm font-bold mb-2.5 px-1">Ngày ${sd}/${sm}/${sy} (${dayTasks.length})</h3>
             <div class="space-y-2.5">
               ${dayTasks.length === 0
-                ? `<div class="p-6 text-center rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-sm text-umber/60 dark:text-crema/60">Không có công việc nào trong ngày này.</div>`
+                ? `<div class="p-6 text-center rounded-[24px] bg-white dark:bg-[#240B16] text-xs text-umber/55 dark:text-crema/55">Không có công việc nào trong ngày này.</div>`
                 : dayTasks.map(t => renderTaskCard(t)).join('')
               }
             </div>
@@ -972,46 +869,39 @@
       `;
     }
 
-    // 3. Màn hình Danh sách công việc + Tìm kiếm + Bộ lọc
+    // 4. DANH SÁCH CÔNG VIỆC
     function toggleFilterMenu() {
       showFilterMenu = !showFilterMenu;
       render();
     }
 
-    function resetAdvancedFilters() {
-      filters.priority = 'all';
-      filters.category = 'all';
-      render();
-    }
-
     function renderTasksView() {
-      const q = searchQuery.trim().toLowerCase();
-      const today = getTodayStr();
-      const tomorrow = getTomorrowStr();
-      const hasAdvFilter = filters.priority !== 'all' || filters.category !== 'all';
-      const filtered = tasks
-        .filter(t => {
-          if (filters.status === 'active' && t.completed) return false;
-          if (filters.status === 'done' && !t.completed) return false;
-          if (filters.priority !== 'all' && t.priority !== filters.priority) return false;
-          if (filters.category !== 'all' && t.category !== filters.category) return false;
-          if (filters.day === 'today' && t.date !== today) return false;
-          if (filters.day === 'tomorrow' && t.date !== tomorrow) return false;
-          if (!q) return true;
-          const hay = `${t.title || ''} ${t.notes || ''} ${t.link || ''} ${t.category || ''}`.toLowerCase();
-          return hay.includes(q);
-        })
-        .sort((a, b) => {
-          if (a.completed !== b.completed) return a.completed ? 1 : -1;
-          if (priorityWeight[b.priority] !== priorityWeight[a.priority]) {
-            return priorityWeight[b.priority] - priorityWeight[a.priority];
-          }
-          return `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`);
-        });
+      const hasActiveFilter = filters.priority !== 'all' || filters.category !== 'all';
+      const filtered = tasks.filter(t => {
+        if (filters.status === 'todo' && t.completed) return false;
+        if (filters.status === 'done' && !t.completed) return false;
+        if (filters.priority !== 'all' && t.priority !== filters.priority) return false;
+        if (filters.category !== 'all' && t.category !== filters.category) return false;
+        if (searchQuery.trim()) {
+          const hay = `${t.title || ''} ${t.notes || ''} ${t.category || ''}`.toLowerCase();
+          if (!hay.includes(searchQuery.trim().toLowerCase())) return false;
+        }
+        return true;
+      }).sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        if (priorityWeight[b.priority] !== priorityWeight[a.priority]) {
+          return priorityWeight[b.priority] - priorityWeight[a.priority];
+        }
+        return `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`);
+      });
 
-      const chipCls = (active) => active
-        ? 'bg-umber text-crema dark:bg-crema dark:text-umber'
-        : 'bg-accentPill text-umber/75 dark:bg-crema/10 dark:text-crema/75';
+      const categories = ['all', 'Công việc', 'Cá nhân', 'Học tập', 'Sức khỏe', 'TikTok'];
+      const priorities = [
+        { k: 'all', l: 'Tất cả' },
+        { k: 'high', l: 'Cao' },
+        { k: 'medium', l: 'TB' },
+        { k: 'low', l: 'Thấp' }
+      ];
 
       return `
         <div class="space-y-3 animate-fade-in">
@@ -1021,80 +911,58 @@
             <button onclick="switchTab('tiktok')" class="py-2 rounded-xl text-xs font-bold text-umber/75 dark:text-crema/75 transition">Kanban TikTok</button>
           </div>
 
-          <!-- Ô tìm kiếm ngang hàng nút icon Filter -->
-          <div class="relative flex items-center gap-2">
+          <!-- Tìm kiếm + Icon Filter -->
+          <div class="flex items-center gap-2 relative">
             <div class="relative flex-1">
-              <input type="search" value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; render();" placeholder="Tìm tên công việc, ghi chú, link..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-umber/30 dark:focus:ring-crema/30 placeholder:text-umber/40 dark:placeholder:text-crema/40" />
-              <svg class="w-4 h-4 text-umber/45 dark:text-crema/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <input type="search" value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; render();" placeholder="Tìm công việc..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white dark:bg-[#240B16] shadow-[0_4px_16px_rgba(44,5,20,0.05)] border border-umber/5 dark:border-crema/10 text-xs font-medium focus:outline-none" />
+              <svg class="w-4 h-4 text-umber/50 dark:text-crema/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
               </svg>
             </div>
-            <div class="relative shrink-0">
-              <button type="button" onclick="toggleFilterMenu()" aria-label="Bộ lọc" class="relative w-11 h-11 rounded-2xl flex items-center justify-center border transition active:scale-95 ${showFilterMenu || hasAdvFilter ? 'bg-umber text-crema border-umber dark:bg-crema dark:text-umber dark:border-crema' : 'bg-white dark:bg-[#10183A] text-umber dark:text-crema border-umber/15 dark:border-crema/15'}">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
-                </svg>
-                ${hasAdvFilter ? `<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accentYellow"></span>` : ''}
-              </button>
+            <button onclick="toggleFilterMenu()" aria-label="Bộ lọc" class="w-10 h-10 rounded-full bg-white dark:bg-[#240B16] shadow-[0_4px_16px_rgba(44,5,20,0.05)] border border-umber/5 dark:border-crema/10 flex items-center justify-center relative shrink-0 active:scale-95 transition">
+              <svg class="w-4 h-4 text-umber dark:text-crema" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4h18l-7 8v6l-4 2v-8L3 4z"/>
+              </svg>
+              ${hasActiveFilter ? `<span class="w-2 h-2 rounded-full bg-accentYellow absolute top-1.5 right-1.5"></span>` : ''}
+            </button>
 
-              ${showFilterMenu ? `
-                <div class="fixed inset-0 z-30" onclick="toggleFilterMenu()"></div>
-                <div class="absolute right-0 top-13 z-40 w-56 p-3 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 shadow-xl shadow-umber/15 dark:shadow-black/40 space-y-2.5 animate-fade-in">
-                  <div class="flex items-center justify-between px-1">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-umber/55 dark:text-crema/55">Bộ lọc</span>
-                    ${hasAdvFilter ? `<button type="button" onclick="resetAdvancedFilters()" class="text-[11px] font-semibold text-accentYellow hover:underline">Đặt lại</button>` : ''}
-                  </div>
-
-                  <div>
-                    <p class="text-[10px] font-semibold text-umber/50 dark:text-crema/50 px-1 mb-1">Ưu tiên</p>
-                    <div class="grid grid-cols-2 gap-1">
-                      ${[
-                        ['all', 'Tất cả'],
-                        ['high', 'Cao'],
-                        ['medium', 'TB'],
-                        ['low', 'Thấp']
-                      ].map(([val, label]) => `
-                        <button type="button" onclick="setFilter('priority','${val}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-left transition ${filters.priority === val ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-crema dark:bg-[#192452] text-umber/80 dark:text-crema/80 hover:bg-accentPill'}">${label}</button>
-                      `).join('')}
-                    </div>
-                  </div>
-
-                  <div class="border-t border-umber/10 dark:border-crema/10 pt-2">
-                    <p class="text-[10px] font-semibold text-umber/50 dark:text-crema/50 px-1 mb-1">Danh mục</p>
-                    <div class="flex flex-col gap-0.5">
-                      ${[
-                        ['all', 'Tất cả danh mục'],
-                        ['Công việc', 'Công việc'],
-                        ['Cá nhân', 'Cá nhân'],
-                        ['Học tập', 'Học tập'],
-                        ['Sức khỏe', 'Sức khỏe'],
-                        ['TikTok', 'TikTok']
-                      ].map(([val, label]) => `
-                        <button type="button" onclick="setFilter('category','${val}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-left flex items-center justify-between transition ${filters.category === val ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'text-umber/80 dark:text-crema/80 hover:bg-crema dark:hover:bg-[#192452]'}">
-                          <span>${label}</span>
-                          ${filters.category === val ? `<span>✓</span>` : ''}
-                        </button>
-                      `).join('')}
-                    </div>
+            ${showFilterMenu ? `
+              <div class="fixed inset-0 z-20" onclick="toggleFilterMenu()"></div>
+              <div class="absolute right-0 top-12 z-30 w-64 p-3.5 rounded-2xl bg-white dark:bg-[#240B16] shadow-xl border border-umber/10 dark:border-crema/10 space-y-3">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-umber/55 dark:text-crema/55 mb-1.5">Ưu tiên</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${priorities.map(p => `
+                      <button onclick="setFilter('priority','${p.k}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${filters.priority === p.k ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-accentPill text-umber/80 dark:bg-crema/10 dark:text-crema/80'}">${p.l}</button>
+                    `).join('')}
                   </div>
                 </div>
-              ` : ''}
-            </div>
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-wider text-umber/55 dark:text-crema/55 mb-1.5">Danh mục</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${categories.map(c => `
+                      <button onclick="setFilter('category','${c}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold ${filters.category === c ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-accentPill text-umber/80 dark:bg-crema/10 dark:text-crema/80'}">${c === 'all' ? 'Tất cả' : c}</button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            ` : ''}
           </div>
 
-          <!-- Bộ lọc nhanh (Trạng thái & Ngày) -->
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-            <button onclick="setFilter('status','all')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.status==='all')}">Tất cả</button>
-            <button onclick="setFilter('status','active')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.status==='active')}">Chưa xong</button>
-            <button onclick="setFilter('status','done')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.status==='done')}">Đã xong</button>
-            <button onclick="setFilter('day','today')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.day==='today')}">Hôm nay</button>
-            <button onclick="setFilter('day','tomorrow')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.day==='tomorrow')}">Ngày mai</button>
+          <!-- Lọc trạng thái nhanh -->
+          <div class="flex gap-2">
+            ${[
+              { k: 'all', l: 'Tất cả' },
+              { k: 'todo', l: 'Chưa xong' },
+              { k: 'done', l: 'Đã xong' }
+            ].map(s => `
+              <button onclick="setFilter('status','${s.k}')" class="px-3 py-1.5 rounded-full text-xs font-semibold transition ${filters.status === s.k ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-white dark:bg-[#240B16] text-umber/70 dark:text-crema/70'}">${s.l}</button>
+            `).join('')}
           </div>
 
-          <!-- Danh sách công việc -->
-          <div class="space-y-2.5 pt-1">
+          <div class="space-y-2.5">
             ${filtered.length === 0
-              ? `<div class="p-8 text-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-sm text-umber/60 dark:text-crema/60">Không có công việc nào khớp bộ lọc.</div>`
+              ? `<div class="p-8 text-center rounded-[28px] bg-white dark:bg-[#240B16] text-sm text-umber/55 dark:text-crema/55">Không có công việc nào.</div>`
               : filtered.map(t => renderTaskCard(t)).join('')
             }
           </div>
@@ -1102,7 +970,7 @@
       `;
     }
 
-    // 4. Kanban TikTok (6 cột trạng thái)
+    // 5. KANBAN TIKTOK
     const TIKTOK_COLUMNS = [
       { key: 'idea', title: '💡 Ý tưởng' },
       { key: 'script', title: '✍️ Kịch bản' },
@@ -1111,8 +979,6 @@
       { key: 'scheduled', title: '📅 Chờ đăng' },
       { key: 'posted', title: '🚀 Đã đăng' }
     ];
-
-    let tiktokSheetTaskId = null;
 
     function openNewTikTok(statusKey = 'idea') {
       openModal();
@@ -1125,14 +991,13 @@
       const tiktokTasks = tasks.filter(t => t.category === 'TikTok');
       return `
         <div class="space-y-3 animate-fade-in">
-          <!-- Nút chuyển đổi Công việc / Kanban TikTok -->
           <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-accentPill dark:bg-crema/10">
             <button onclick="switchTab('tasks')" class="py-2 rounded-xl text-xs font-bold text-umber/75 dark:text-crema/75 transition">Công việc</button>
             <button onclick="switchTab('tiktok')" class="py-2 rounded-xl text-xs font-bold bg-umber text-crema dark:bg-crema dark:text-umber transition">Kanban TikTok</button>
           </div>
 
           <div id="tiktok-kanban-board" class="flex gap-3 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 snap-x snap-mandatory">
-            ${TIKTOK_COLUMNS.map((col, colIdx) => {
+            ${TIKTOK_COLUMNS.map(col => {
               const items = tiktokTasks.filter(t => (t.tiktokStatus || 'idea') === col.key);
               return `
                 <div
@@ -1140,7 +1005,7 @@
                   ondragover="event.preventDefault(); this.classList.add('ring-2','ring-accentYellow');"
                   ondragleave="this.classList.remove('ring-2','ring-accentYellow');"
                   ondrop="handleTikTokDrop(event, '${col.key}', this)"
-                  class="w-[92%] shrink-0 snap-center rounded-3xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 p-4 flex flex-col gap-3 min-h-[420px] transition-shadow">
+                  class="w-[92%] shrink-0 snap-center rounded-[28px] bg-white dark:bg-[#240B16] shadow-[0_6px_24px_rgba(44,5,20,0.06)] border border-umber/5 dark:border-crema/10 p-4 flex flex-col gap-3 min-h-[420px] transition-shadow">
                   <div class="flex items-center justify-between px-1">
                     <span class="text-sm font-bold">${col.title}</span>
                     <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-accentPill dark:bg-crema/15 text-umber dark:text-crema">${items.length}</span>
@@ -1160,7 +1025,7 @@
                           ontouchcancel="cancelTikTokTouchDrag()"
                           oncontextmenu="event.preventDefault();"
                           onclick="handleTikTokCardClick('${t.id}')"
-                          class="p-4 rounded-2xl bg-crema dark:bg-[#192452] border border-umber/10 dark:border-crema/10 space-y-2 active:scale-[0.98] transition cursor-grab active:cursor-grabbing select-none">
+                          class="p-4 rounded-2xl bg-crema dark:bg-[#341020] border border-umber/5 dark:border-crema/10 space-y-2 active:scale-[0.98] transition cursor-grab active:cursor-grabbing select-none">
                           <div class="flex items-start justify-between gap-2">
                             <p class="text-[15px] font-semibold leading-snug ${t.completed ? 'line-through opacity-50' : ''}">${escapeHtml(t.title)}</p>
                             <span class="text-xs text-umber/55 dark:text-crema/55 shrink-0 mt-0.5">${t.date.slice(5).split('-').reverse().join('/')}</span>
@@ -1171,7 +1036,7 @@
                     }
                   </div>
 
-                  <button onclick="openNewTikTok('${col.key}')" class="w-full py-2.5 rounded-2xl border border-dashed border-umber/20 dark:border-crema/20 text-xs font-semibold text-umber/65 dark:text-crema/65 hover:bg-umber/5 dark:hover:bg-crema/5 transition">
+                  <button onclick="openNewTikTok('${col.key}')" class="w-full py-2.5 rounded-2xl border border-dashed border-umber/20 dark:border-crema/20 text-xs font-semibold text-umber/65 dark:text-crema/65">
                     + Thêm vào cột này
                   </button>
                 </div>
@@ -1182,7 +1047,7 @@
       `;
     }
 
-    // Xử lý kéo thả (Drag & Drop) cho Desktop & Mobile/iOS
+    // Drag & Drop TikTok Kanban
     let tiktokDraggedId = null;
     let tiktokDragTriggered = false;
     let tiktokTouchTimer = null;
@@ -1232,7 +1097,7 @@
         tiktokGhostEl.style.opacity = '0.92';
         tiktokGhostEl.style.pointerEvents = 'none';
         tiktokGhostEl.style.transform = 'scale(1.03) rotate(1deg)';
-        tiktokGhostEl.style.boxShadow = '0 20px 35px rgba(8,17,62,0.25)';
+        tiktokGhostEl.style.boxShadow = '0 20px 35px rgba(44,5,20,0.25)';
         document.body.appendChild(tiktokGhostEl);
         el.classList.add('opacity-40');
         tiktokGhostEl.dataset.offsetX = String(startX - rect.left);
@@ -1243,16 +1108,11 @@
     function moveTikTokTouchDrag(e) {
       const touch = e.touches[0];
       if (!touch) return;
-      if (!tiktokTouchActive) {
-        cancelTikTokTouchDrag();
-        return;
-      }
+      if (!tiktokTouchActive) { cancelTikTokTouchDrag(); return; }
       e.preventDefault();
       if (tiktokGhostEl) {
-        const ox = parseFloat(tiktokGhostEl.dataset.offsetX || '0');
-        const oy = parseFloat(tiktokGhostEl.dataset.offsetY || '0');
-        tiktokGhostEl.style.left = (touch.clientX - ox) + 'px';
-        tiktokGhostEl.style.top = (touch.clientY - oy) + 'px';
+        tiktokGhostEl.style.left = (touch.clientX - parseFloat(tiktokGhostEl.dataset.offsetX || '0')) + 'px';
+        tiktokGhostEl.style.top = (touch.clientY - parseFloat(tiktokGhostEl.dataset.offsetY || '0')) + 'px';
       }
       const board = document.getElementById('tiktok-kanban-board');
       if (board) {
@@ -1261,20 +1121,12 @@
       }
       const target = document.elementFromPoint(touch.clientX, touch.clientY);
       const colEl = target ? target.closest('[data-tiktok-col]') : null;
-      if (tiktokLastColEl && tiktokLastColEl !== colEl) {
-        tiktokLastColEl.classList.remove('ring-2', 'ring-accentYellow');
-      }
-      if (colEl) {
-        colEl.classList.add('ring-2', 'ring-accentYellow');
-        tiktokLastColEl = colEl;
-      }
+      if (tiktokLastColEl && tiktokLastColEl !== colEl) tiktokLastColEl.classList.remove('ring-2', 'ring-accentYellow');
+      if (colEl) { colEl.classList.add('ring-2', 'ring-accentYellow'); tiktokLastColEl = colEl; }
     }
 
     function endTikTokTouchDrag(e) {
-      if (tiktokTouchTimer) {
-        clearTimeout(tiktokTouchTimer);
-        tiktokTouchTimer = null;
-      }
+      if (tiktokTouchTimer) { clearTimeout(tiktokTouchTimer); tiktokTouchTimer = null; }
       if (!tiktokTouchActive) return;
       const touch = e.changedTouches[0];
       const target = touch ? document.elementFromPoint(touch.clientX, touch.clientY) : null;
@@ -1282,61 +1134,26 @@
       const targetKey = colEl ? colEl.dataset.tiktokCol : null;
       const id = tiktokDraggedId;
       cleanupTikTokTouchDrag();
-      if (id && targetKey) {
-        setTikTokStatus(id, targetKey);
-      }
+      if (id && targetKey) setTikTokStatus(id, targetKey);
     }
 
     function cancelTikTokTouchDrag() {
-      if (tiktokTouchTimer) {
-        clearTimeout(tiktokTouchTimer);
-        tiktokTouchTimer = null;
-      }
+      if (tiktokTouchTimer) { clearTimeout(tiktokTouchTimer); tiktokTouchTimer = null; }
       if (tiktokTouchActive) cleanupTikTokTouchDrag();
     }
 
     function cleanupTikTokTouchDrag() {
       tiktokTouchActive = false;
       tiktokDraggedId = null;
-      if (tiktokGhostEl) {
-        tiktokGhostEl.remove();
-        tiktokGhostEl = null;
-      }
-      if (tiktokLastColEl) {
-        tiktokLastColEl.classList.remove('ring-2', 'ring-accentYellow');
-        tiktokLastColEl = null;
-      }
+      if (tiktokGhostEl) { tiktokGhostEl.remove(); tiktokGhostEl = null; }
+      if (tiktokLastColEl) { tiktokLastColEl.classList.remove('ring-2', 'ring-accentYellow'); tiktokLastColEl = null; }
       document.querySelectorAll('[data-tiktok-col]').forEach(c => c.classList.remove('ring-2', 'ring-accentYellow'));
       document.querySelectorAll('.opacity-40').forEach(el => el.classList.remove('opacity-40'));
     }
 
     function handleTikTokCardClick(id) {
-      if (tiktokDragTriggered) {
-        tiktokDragTriggered = false;
-        return;
-      }
+      if (tiktokDragTriggered) { tiktokDragTriggered = false; return; }
       openModal(id);
-    }
-
-    function openTikTokStatusSheet(id) {
-      const task = tasks.find(t => t.id === id);
-      if (!task) return;
-      tiktokSheetTaskId = id;
-      document.getElementById('tiktok-sheet-title').textContent = task.title;
-      const currentStatus = task.tiktokStatus || 'idea';
-      document.getElementById('tiktok-sheet-options').innerHTML = TIKTOK_COLUMNS.map(col => `
-        <button onclick="setTikTokStatus('${id}', '${col.key}')" class="py-3 px-3 rounded-2xl text-xs font-semibold text-left transition active:scale-95 ${
-          col.key === currentStatus
-            ? 'bg-umber text-crema dark:bg-accentYellow dark:text-umber'
-            : 'bg-accentPill dark:bg-crema/10 text-umber dark:text-crema'
-        }">${col.title}</button>
-      `).join('');
-      document.getElementById('tiktok-status-sheet').classList.remove('hidden');
-    }
-
-    function closeTikTokStatusSheet() {
-      document.getElementById('tiktok-status-sheet').classList.add('hidden');
-      tiktokSheetTaskId = null;
     }
 
     function setTikTokStatus(id, statusKey) {
@@ -1345,7 +1162,6 @@
       task.tiktokStatus = statusKey;
       task.completed = (statusKey === 'posted');
       persist();
-      closeTikTokStatusSheet();
       render();
       const col = TIKTOK_COLUMNS.find(c => c.key === statusKey);
       showToast(`Đã chuyển sang ${col ? col.title : statusKey}`);
@@ -1358,7 +1174,7 @@
       const repeatText = getRepeatLabel(t.repeat);
 
       return `
-        <div onclick="openModal('${t.id}')" class="p-4 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 active:scale-[0.99] transition cursor-pointer">
+        <div onclick="openModal('${t.id}')" class="p-4 rounded-[24px] bg-white dark:bg-[#240B16] shadow-[0_4px_18px_rgba(44,5,20,0.05)] border border-umber/5 dark:border-crema/10 active:scale-[0.99] transition cursor-pointer">
           <div class="flex items-start gap-3">
             <input type="checkbox" ${t.completed ? 'checked' : ''} onclick="event.stopPropagation(); toggleTask('${t.id}')" class="custom-check mt-0.5" />
             <div class="flex-1 min-w-0">
@@ -1367,7 +1183,7 @@
                 <span class="text-[11px] shrink-0 mt-0.5 ${deadline.cls}">${deadline.label}</span>
               </div>
               ${t.notes ? `<p class="text-xs text-umber/65 dark:text-crema/65 mt-1 line-clamp-2">${escapeHtml(t.notes)}</p>` : ''}
-              ${t.link ? `<a href="${escapeHtml(t.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block text-[11px] text-blue-600 dark:text-blue-300 underline mt-1 truncate max-w-full">${escapeHtml(t.link)}</a>` : ''}
+              ${t.link ? `<a href="${escapeHtml(t.link)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-block text-[11px] text-accentIndigo underline mt-1 truncate max-w-full">${escapeHtml(t.link)}</a>` : ''}
               <div class="flex flex-wrap items-center gap-2 mt-2">
                 ${getPriorityBadge(t.priority)}
                 ${t.category === 'TikTok' && t.tiktokStatus ? getTikTokStatusBadge(t.tiktokStatus) : ''}
@@ -1381,9 +1197,6 @@
       `;
     }
 
-    // ==========================================
-    // TƯƠNG TÁC NGƯỜI DÙNG (CRUD & SUBTASKS)
-    // ==========================================
     function setFilter(key, value) {
       filters[key] = value;
       render();
@@ -1391,27 +1204,24 @@
 
     function toggleTask(id) {
       const task = tasks.find(t => t.id === id);
-      if (task) {
-        const wasCompleted = task.completed;
-        task.completed = !task.completed;
-
-        if (!wasCompleted && task.completed && task.repeat && task.repeat !== 'none') {
-          const nextDate = getNextRepeatDate(task.date, task.repeat);
-          tasks.push({
-            ...JSON.parse(JSON.stringify(task)),
-            id: 't_' + Date.now(),
-            date: nextDate,
-            completed: false,
-            subtasks: (task.subtasks || []).map(s => ({ ...s, done: false }))
-          });
-          showToast(`Đã tạo kỳ lặp lại ngày ${nextDate}`);
-        } else {
-          showToast(task.completed ? 'Đã hoàn thành' : 'Đã mở lại công việc');
-        }
-
-        persist();
-        render();
+      if (!task) return;
+      const wasCompleted = task.completed;
+      task.completed = !task.completed;
+      if (!wasCompleted && task.completed && task.repeat && task.repeat !== 'none') {
+        const nextDate = getNextRepeatDate(task.date, task.repeat);
+        tasks.push({
+          ...JSON.parse(JSON.stringify(task)),
+          id: 't_' + Date.now(),
+          date: nextDate,
+          completed: false,
+          subtasks: (task.subtasks || []).map(s => ({ ...s, done: false }))
+        });
+        showToast(`Đã tạo kỳ lặp lại ngày ${nextDate}`);
+      } else {
+        showToast(task.completed ? 'Đã hoàn thành' : 'Đã mở lại công việc');
       }
+      persist();
+      render();
     }
 
     function openModal(id = null) {
@@ -1448,7 +1258,6 @@
         draftSubtasks = [];
         deleteBtn.classList.add('hidden');
       }
-
       toggleTikTokField();
       renderDraftSubtasks();
       modal.classList.remove('hidden');
@@ -1461,7 +1270,7 @@
     function renderDraftSubtasks() {
       const list = document.getElementById('subtask-draft-list');
       list.innerHTML = draftSubtasks.map((s, idx) => `
-        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-umber/5 dark:bg-crema/10 border border-umber/10 dark:border-crema/10">
+        <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-umber/5 dark:bg-crema/10">
           <input type="checkbox" ${s.done ? 'checked' : ''} onchange="draftSubtasks[${idx}].done = this.checked" class="custom-check !w-4 !h-4" />
           <span class="flex-1 text-xs font-medium ${s.done ? 'line-through text-umber/45 dark:text-crema/45' : ''}">${escapeHtml(s.title)}</span>
           <button type="button" onclick="draftSubtasks.splice(${idx},1);renderDraftSubtasks();" class="text-umber/45 dark:text-crema/45 hover:text-red-500 text-xs px-1">✕</button>
@@ -1495,7 +1304,6 @@
         link: document.getElementById('task-link').value.trim(),
         subtasks: draftSubtasks
       };
-
       if (id) {
         const idx = tasks.findIndex(t => t.id === id);
         if (idx !== -1) tasks[idx] = { ...tasks[idx], ...payload };
@@ -1504,19 +1312,23 @@
         tasks.push({ id: 't_' + Date.now(), completed: false, ...payload });
         showToast('Đã thêm công việc mới');
       }
-
       persist();
       closeModal();
       render();
     }
 
+    function deleteCurrentTask() {
+      const id = document.getElementById('task-id').value;
+      if (!id) return;
+      tasks = tasks.filter(t => t.id !== id);
+      persist();
+      closeModal();
+      render();
+      showToast('Đã xóa công việc');
+    }
+
     function exportJSON() {
-      const payload = {
-        version: 1,
-        greeting: userGreeting,
-        tasks
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ version: 1, greeting: userGreeting, tasks }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -1533,20 +1345,15 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (Array.isArray(parsed)) {
-            tasks = parsed;
-          } else if (parsed && Array.isArray(parsed.tasks)) {
+          if (Array.isArray(parsed)) tasks = parsed;
+          else if (parsed && Array.isArray(parsed.tasks)) {
             tasks = parsed.tasks;
             if (typeof parsed.greeting === 'string' && parsed.greeting.trim()) {
               userGreeting = parsed.greeting.trim();
               localStorage.setItem(NAME_KEY, userGreeting);
-              if (currentTab === 'dashboard') {
-                document.getElementById('header-title').textContent = userGreeting;
-              }
+              if (currentTab === 'dashboard') document.getElementById('header-title').textContent = userGreeting;
             }
-          } else {
-            throw new Error('Invalid format');
-          }
+          } else throw new Error('Invalid format');
           persist();
           render();
           showToast('Đã nhập dữ liệu thành công');
@@ -1558,53 +1365,12 @@
       e.target.value = '';
     }
 
-    function exportCurrentTaskICS() {
-      const id = document.getElementById('task-id').value;
-      const task = tasks.find(t => t.id === id);
-      if (!task) return;
-      const dtStart = `${task.date.replace(/-/g, '')}T${task.time.replace(':', '')}00`;
-      const desc = [task.notes, task.link].filter(Boolean).join('\\n').replace(/\n/g, '\\n');
-      const ics = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//TaskFlow//iOS//VI',
-        'BEGIN:VEVENT',
-        `UID:${task.id}@taskflow`,
-        `DTSTART:${dtStart}`,
-        `SUMMARY:${task.title.replace(/,/g, '\\,')}`,
-        `DESCRIPTION:${desc}`,
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `${task.id}.ics`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Đã xuất file .ICS');
-    }
-
-    function deleteCurrentTask() {
-      const id = document.getElementById('task-id').value;
-      if (!id) return;
-      tasks = tasks.filter(t => t.id !== id);
-      persist();
-      closeModal();
-      render();
-      showToast('Đã xóa công việc');
-    }
-
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    // Khởi chạy ứng dụng
     initTheme();
     document.getElementById('header-title').textContent = userGreeting;
-    renderDateHeader();
     render();
   </script>
 </body>
