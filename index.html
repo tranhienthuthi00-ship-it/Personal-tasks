@@ -146,7 +146,7 @@
         <div class="flex items-center gap-2">
           <!-- Nút mở Cài đặt -->
           <button onclick="openSettingsModal()" aria-label="Cài đặt" class="w-9 h-9 rounded-full flex items-center justify-center bg-accentPill dark:bg-crema/10 text-umber dark:text-crema active:scale-95 transition">
-            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
@@ -376,6 +376,7 @@
     let timelineDay = 'today'; // 'today' | 'tomorrow'
     let searchQuery = '';
     let filters = { status: 'all', priority: 'all', category: 'all', day: 'all' };
+    let showFilterMenu = false;
     let draftSubtasks = [];
     let selectedCalendarDate = new Date().toISOString().split('T')[0];
     let calendarMonth = new Date().getMonth();
@@ -661,22 +662,34 @@
       const overdueCount = tasks.filter(t => !t.completed && new Date(`${t.date}T${t.time}:00`) < new Date()).length;
       const highPending = tasks.filter(t => !t.completed && t.priority === 'high').length;
 
-      // Dữ liệu biểu đồ phân bổ theo mức độ ưu tiên & danh mục
-      const priCounts = {
-        high: tasks.filter(t => t.priority === 'high').length,
-        medium: tasks.filter(t => t.priority === 'medium').length,
-        low: tasks.filter(t => t.priority === 'low').length
+      // Dữ liệu biểu đồ Donut phân bổ theo Danh mục
+      const catColors = {
+        'Công việc': '#F5B800',
+        'Cá nhân': '#DCE2F2',
+        'Học tập': '#60A5FA',
+        'Sức khỏe': '#4ADE80',
+        'TikTok': '#FB7185'
       };
       const categories = ['Công việc', 'Cá nhân', 'Học tập', 'Sức khỏe', 'TikTok'];
       const catStats = categories.map(cat => {
         const list = tasks.filter(t => t.category === cat);
         const done = list.filter(t => t.completed).length;
         const rate = list.length ? Math.round((done / list.length) * 100) : 0;
-        return { cat, total: list.length, done, rate };
+        return { cat, total: list.length, done, rate, color: catColors[cat] || '#DCE2F2' };
       });
       const totalTasks = tasks.length || 1;
-      const highDeg = Math.round((priCounts.high / totalTasks) * 360);
-      const medDeg = Math.round((priCounts.medium / totalTasks) * 360);
+      let currentDeg = 0;
+      const donutSegments = catStats
+        .filter(s => s.total > 0)
+        .map(s => {
+          const start = currentDeg;
+          const slice = (s.total / totalTasks) * 360;
+          currentDeg += slice;
+          return `${s.color} ${start.toFixed(1)}deg ${currentDeg.toFixed(1)}deg`;
+        });
+      const donutBg = donutSegments.length
+        ? `conic-gradient(${donutSegments.join(', ')})`
+        : 'rgba(248,249,252,0.18)';
 
       const upcoming = tasks
         .filter(t => !t.completed)
@@ -725,18 +738,18 @@
             </div>
 
             <div class="grid grid-cols-12 gap-3 items-center pt-1 border-t border-crema/15">
-              <!-- Biểu đồ tròn phân bổ ưu tiên -->
+              <!-- Biểu đồ tròn phân bổ theo Danh mục -->
               <div class="col-span-5 flex flex-col items-center justify-center">
-                <div class="w-20 h-20 rounded-full relative flex items-center justify-center" style="background: conic-gradient(#F5B800 0deg ${highDeg}deg, #DCE2F2 ${highDeg}deg ${highDeg + medDeg}deg, rgba(248,249,252,0.25) ${highDeg + medDeg}deg 360deg);">
+                <div class="w-20 h-20 rounded-full relative flex items-center justify-center" style="background: ${donutBg};">
                   <div class="w-12 h-12 rounded-full bg-umber dark:bg-[#192452] flex flex-col items-center justify-center">
                     <span class="text-xs font-bold leading-none">${tasks.length}</span>
                     <span class="text-[9px] opacity-70 mt-0.5">việc</span>
                   </div>
                 </div>
-                <div class="flex items-center gap-2 mt-2 text-[10px] opacity-85">
-                  <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-accentYellow inline-block"></i>Cao ${priCounts.high}</span>
-                  <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-[#DCE2F2] inline-block"></i>TB ${priCounts.medium}</span>
-                  <span class="inline-flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-crema/30 inline-block"></i>Thấp ${priCounts.low}</span>
+                <div class="flex flex-wrap justify-center gap-x-2 gap-y-1 mt-2 text-[9px] opacity-85">
+                  ${catStats.filter(s => s.total > 0).map(s => `
+                    <span class="inline-flex items-center gap-1"><i class="w-1.5 h-1.5 rounded-full inline-block" style="background:${s.color}"></i>${s.cat}</span>
+                  `).join('')}
                 </div>
               </div>
 
@@ -745,11 +758,11 @@
                 ${catStats.map(s => `
                   <div>
                     <div class="flex items-center justify-between text-[10px] mb-0.5">
-                      <span class="font-medium opacity-90">${s.cat}</span>
+                      <span class="inline-flex items-center gap-1.5 font-medium opacity-90"><i class="w-2 h-2 rounded-full inline-block" style="background:${s.color}"></i>${s.cat}</span>
                       <span class="opacity-75">${s.done}/${s.total}</span>
                     </div>
                     <div class="w-full h-1.5 rounded-full bg-crema/15 overflow-hidden">
-                      <div class="h-full rounded-full bg-crema transition-all duration-500" style="width: ${s.rate}%"></div>
+                      <div class="h-full rounded-full transition-all duration-500" style="width: ${s.rate}%; background:${s.color}"></div>
                     </div>
                   </div>
                 `).join('')}
@@ -960,10 +973,22 @@
     }
 
     // 3. Màn hình Danh sách công việc + Tìm kiếm + Bộ lọc
+    function toggleFilterMenu() {
+      showFilterMenu = !showFilterMenu;
+      render();
+    }
+
+    function resetAdvancedFilters() {
+      filters.priority = 'all';
+      filters.category = 'all';
+      render();
+    }
+
     function renderTasksView() {
       const q = searchQuery.trim().toLowerCase();
       const today = getTodayStr();
       const tomorrow = getTomorrowStr();
+      const hasAdvFilter = filters.priority !== 'all' || filters.category !== 'all';
       const filtered = tasks
         .filter(t => {
           if (filters.status === 'active' && t.completed) return false;
@@ -996,12 +1021,65 @@
             <button onclick="switchTab('tiktok')" class="py-2 rounded-xl text-xs font-bold text-umber/75 dark:text-crema/75 transition">Kanban TikTok</button>
           </div>
 
-          <!-- Ô tìm kiếm -->
-          <div class="relative">
-            <input type="search" value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; render();" placeholder="Tìm tên công việc, ghi chú, link..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-umber/30 dark:focus:ring-crema/30 placeholder:text-umber/40 dark:placeholder:text-crema/40" />
-            <svg class="w-4 h-4 text-umber/45 dark:text-crema/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
-            </svg>
+          <!-- Ô tìm kiếm ngang hàng nút icon Filter -->
+          <div class="relative flex items-center gap-2">
+            <div class="relative flex-1">
+              <input type="search" value="${escapeHtml(searchQuery)}" oninput="searchQuery = this.value; render();" placeholder="Tìm tên công việc, ghi chú, link..." class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-umber/30 dark:focus:ring-crema/30 placeholder:text-umber/40 dark:placeholder:text-crema/40" />
+              <svg class="w-4 h-4 text-umber/45 dark:text-crema/45 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+              </svg>
+            </div>
+            <div class="relative shrink-0">
+              <button type="button" onclick="toggleFilterMenu()" aria-label="Bộ lọc" class="relative w-11 h-11 rounded-2xl flex items-center justify-center border transition active:scale-95 ${showFilterMenu || hasAdvFilter ? 'bg-umber text-crema border-umber dark:bg-crema dark:text-umber dark:border-crema' : 'bg-white dark:bg-[#10183A] text-umber dark:text-crema border-umber/15 dark:border-crema/15'}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                </svg>
+                ${hasAdvFilter ? `<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-accentYellow"></span>` : ''}
+              </button>
+
+              ${showFilterMenu ? `
+                <div class="fixed inset-0 z-30" onclick="toggleFilterMenu()"></div>
+                <div class="absolute right-0 top-13 z-40 w-56 p-3 rounded-2xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 shadow-xl shadow-umber/15 dark:shadow-black/40 space-y-2.5 animate-fade-in">
+                  <div class="flex items-center justify-between px-1">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-umber/55 dark:text-crema/55">Bộ lọc</span>
+                    ${hasAdvFilter ? `<button type="button" onclick="resetAdvancedFilters()" class="text-[11px] font-semibold text-accentYellow hover:underline">Đặt lại</button>` : ''}
+                  </div>
+
+                  <div>
+                    <p class="text-[10px] font-semibold text-umber/50 dark:text-crema/50 px-1 mb-1">Ưu tiên</p>
+                    <div class="grid grid-cols-2 gap-1">
+                      ${[
+                        ['all', 'Tất cả'],
+                        ['high', 'Cao'],
+                        ['medium', 'TB'],
+                        ['low', 'Thấp']
+                      ].map(([val, label]) => `
+                        <button type="button" onclick="setFilter('priority','${val}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-left transition ${filters.priority === val ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'bg-crema dark:bg-[#192452] text-umber/80 dark:text-crema/80 hover:bg-accentPill'}">${label}</button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="border-t border-umber/10 dark:border-crema/10 pt-2">
+                    <p class="text-[10px] font-semibold text-umber/50 dark:text-crema/50 px-1 mb-1">Danh mục</p>
+                    <div class="flex flex-col gap-0.5">
+                      ${[
+                        ['all', 'Tất cả danh mục'],
+                        ['Công việc', 'Công việc'],
+                        ['Cá nhân', 'Cá nhân'],
+                        ['Học tập', 'Học tập'],
+                        ['Sức khỏe', 'Sức khỏe'],
+                        ['TikTok', 'TikTok']
+                      ].map(([val, label]) => `
+                        <button type="button" onclick="setFilter('category','${val}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-left flex items-center justify-between transition ${filters.category === val ? 'bg-umber text-crema dark:bg-crema dark:text-umber' : 'text-umber/80 dark:text-crema/80 hover:bg-crema dark:hover:bg-[#192452]'}">
+                          <span>${label}</span>
+                          ${filters.category === val ? `<span>✓</span>` : ''}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
           </div>
 
           <!-- Bộ lọc nhanh (Trạng thái & Ngày) -->
@@ -1011,24 +1089,6 @@
             <button onclick="setFilter('status','done')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.status==='done')}">Đã xong</button>
             <button onclick="setFilter('day','today')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.day==='today')}">Hôm nay</button>
             <button onclick="setFilter('day','tomorrow')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 ${chipCls(filters.day==='tomorrow')}">Ngày mai</button>
-          </div>
-
-          <!-- Bộ lọc Ưu tiên & Danh mục -->
-          <div class="grid grid-cols-2 gap-2">
-            <select onchange="setFilter('priority', this.value)" class="h-9 px-3 rounded-xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none">
-              <option value="all" ${filters.priority==='all'?'selected':''}>Ưu tiên: Tất cả</option>
-              <option value="high" ${filters.priority==='high'?'selected':''}>Ưu tiên: Cao</option>
-              <option value="medium" ${filters.priority==='medium'?'selected':''}>Ưu tiên: TB</option>
-              <option value="low" ${filters.priority==='low'?'selected':''}>Ưu tiên: Thấp</option>
-            </select>
-            <select onchange="setFilter('category', this.value)" class="h-9 px-3 rounded-xl bg-white dark:bg-[#10183A] border border-umber/15 dark:border-crema/15 text-xs font-medium focus:outline-none">
-              <option value="all" ${filters.category==='all'?'selected':''}>Danh mục: Tất cả</option>
-              <option value="Công việc" ${filters.category==='Công việc'?'selected':''}>Công việc</option>
-              <option value="Cá nhân" ${filters.category==='Cá nhân'?'selected':''}>Cá nhân</option>
-              <option value="Học tập" ${filters.category==='Học tập'?'selected':''}>Học tập</option>
-              <option value="Sức khỏe" ${filters.category==='Sức khỏe'?'selected':''}>Sức khỏe</option>
-              <option value="TikTok" ${filters.category==='TikTok'?'selected':''}>TikTok</option>
-            </select>
           </div>
 
           <!-- Danh sách công việc -->
